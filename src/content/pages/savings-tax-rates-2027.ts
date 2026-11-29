@@ -9,9 +9,9 @@ export default definePage({
   sources: ['leg_fa26_s5', 'leg_fa26_s3', 'gov_tfs19', 'leg_fa26_s9'],
   slug: 'savings-tax-rates-2027',
   nav: 'Savings tax rates 2027/28',
-  card: 'The 22 %, 42 % and 47 % savings rates from 6 April 2027, and the extra tax they mean at your income.',
-  title: 'Savings Tax Rates 2027/28: 22 %, 42 % and 47 % From April',
-  description: 'Savings tax rates rise to 22 %, 42 % and 47 % on 6 April 2027 under the Finance Act 2026. See who pays more, how much more, and what stays the same for savers.',
+  card: 'The 22%, 42% and 47% savings rates from 6 April 2027, and the extra tax they mean at your income.',
+  title: 'Savings Tax Rates 2027/28: 22%, 42% and 47% From April',
+  description: 'Savings tax rates rise to 22%, 42% and 47% on 6 April 2027 under the Finance Act 2026. See who pays more, how much more, and what stays the same for savers.',
   h1: 'Savings tax rates for 2027/28: two points more in every band',
   intro: 'Enter your other income and the taxable interest you expect in a year. The tool runs the same figures through the 2026/27 and 2027/28 savings tax rates and shows the difference.',
   resume: (h) => {
@@ -23,7 +23,7 @@ export default definePage({
     { q: 'Do the 2027/28 savings rates apply to interest earned before 6 April 2027?', a: `No. Interest is taxed in the tax year in which it is paid or credited to you. Interest paid on or before 5 April 2027 belongs to ${h.Y1} and is taxed at the old rates, even if HMRC collects it later through a tax code. Only interest paid from 6 April 2027 meets the new rates, which matters most for bonds that pay at maturity.` },
     { q: 'Are the main income tax rates also rising in 2027/28?', a: `Nothing has been decided about them. The Finance Act 2026 sets separate rates for savings income in ${h.Y2}; the basic, higher and additional rates on wages, pensions and rent for that year will be set by a later Finance Act. Until then this site prices any effect on wages at the ${h.Y1} rates and says so next to the figure.` },
     { q: 'Who pays nothing extra under the 2027/28 savings rates?', a: `Anyone whose interest is fully covered by the Personal Allowance left over, the ${h.m(h.y(h.Y2).startingRateLimit)} starting rate and the Personal Savings Allowance. Their tax is nil now and stays nil. Interest inside cash ISAs, Premium Bond prizes and ISA investments are outside income tax and are not affected either, so many savers will see no change at all.` },
-    { q: 'Why is the 22 % rate also mentioned for stocks and shares ISAs?', a: `From 6 April 2027 interest on cash held inside a stocks and shares or innovative finance ISA bears a flat charge equal to the savings basic rate, ${h.pc(h.y(h.Y2).cashInvestmentIsaCharge)}. The ISA manager pays it out of the account. It applies whatever the saver’s own band, and no Personal Savings Allowance can be set against it.` },
+    { q: 'Why is the 22% rate also mentioned for stocks and shares ISAs?', a: `From 6 April 2027 interest on cash held inside a stocks and shares or innovative finance ISA bears a flat charge equal to the savings basic rate, ${h.pc(h.y(h.Y2).cashInvestmentIsaCharge)}. The ISA manager pays it out of the account. It applies whatever the saver’s own band, and no Personal Savings Allowance can be set against it.` },
   ],
   body: (h) => {
     const Y1 = h.y(h.Y1), Y2 = h.y(h.Y2);

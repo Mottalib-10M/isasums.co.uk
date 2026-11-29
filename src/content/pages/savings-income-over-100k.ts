@@ -10,8 +10,8 @@ export default definePage({
   slug: 'savings-income-over-100k',
   nav: 'Savings income over £100,000',
   card: 'How interest above £100,000 of income shrinks the Personal Allowance and raises the tax on your pay.',
-  title: 'Savings Income Over £100,000: Interest and the 60 % Zone',
-  description: 'Savings income over £100,000: each £2 of interest removes £1 of Personal Allowance, so interest up to £125,140 costs 60 %, then 45 % with no allowance.',
+  title: 'Savings Income Over £100,000: Interest and the 60% Zone',
+  description: 'Savings income over £100,000: each £2 of interest removes £1 of Personal Allowance, so interest up to £125,140 costs 60%, then 45%, with no allowance.',
   h1: 'Savings interest above £100,000: the allowance taper',
   intro: 'Enter your other income, your taxable interest and any gross Gift Aid or relief-at-source pension contributions. The tool shows the full cost of savings income over £100,000, including the tax it adds to your pay.',
   resume: (h) => {

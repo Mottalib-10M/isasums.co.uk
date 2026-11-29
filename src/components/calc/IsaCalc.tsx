@@ -22,7 +22,7 @@ function Col({ y, account }: { y: CompareYear; account: Account }) {
   const t = y.taxable; const R = P.years[y.year].savingsRates;
   return (
     <>
-      <tr><td className="pr-2 text-navy-700">Interest at 0 % (allowances)</td><td className="tabular-nums text-right">{m(t.free)}</td></tr>
+      <tr><td className="pr-2 text-navy-700">Interest at 0% (allowances)</td><td className="tabular-nums text-right">{m(t.free)}</td></tr>
       {t.atBasic > 0 && <tr><td className="pr-2 text-navy-700">Taxed at {formatPercent(R.basic, 0)}</td><td className="tabular-nums text-right">{m(t.atBasic)}</td></tr>}
       {t.atHigher > 0 && <tr><td className="pr-2 text-navy-700">Taxed at {formatPercent(R.higher, 0)}</td><td className="tabular-nums text-right">{m(t.atHigher)}</td></tr>}
       {t.atAdditional > 0 && <tr><td className="pr-2 text-navy-700">Taxed at {formatPercent(R.additional, 0)}</td><td className="tabular-nums text-right">{m(t.atAdditional)}</td></tr>}
@@ -61,7 +61,7 @@ export default function IsaCalc({ income: i0 = 45000, balance: b0 = 30000, rate:
   if (account === 'cash-isa' && balance > cap) notes.push(`From 6 April 2027 you can pay at most ${m(cap)} a year into cash ISAs if you are 64 or under on 5 April 2028; money already inside stays tax free.`);
   if (account === 'investment-isa-cash') notes.push(`From 6 April 2027 interest on cash held in a stocks and shares ISA bears a flat ${formatPercent(P.years['2027/28'].cashInvestmentIsaCharge, 0)} charge, paid by the ISA manager.`);
   if (b.taxable.knockOn === null) notes.push('Your interest also reduces your Personal Allowance. The cost of that on your wages depends on the Scottish rates for 2027/28, not yet set: the 2027/28 figure shows the tax on the interest only.');
-  else if (b.taxable.ratesAssumed) notes.push('The extra tax on your other income from the tapered allowance uses this year’s 20/40/45 % main rates: the 2027/28 main rates are set by the next Finance Act.');
+  else if (b.taxable.ratesAssumed) notes.push('The extra tax on your other income from the tapered allowance uses this year’s 20/40/45% main rates: the 2027/28 main rates are set by the next Finance Act.');
 
   return (
     <div data-chrome className="rechner border border-navy-300 bg-white p-4 sm:p-5">
@@ -96,7 +96,7 @@ export default function IsaCalc({ income: i0 = 45000, balance: b0 = 30000, rate:
             <thead><tr><th className="text-left"> </th><th className="text-right">{a.year} / {b.year}</th></tr></thead>
             <tbody>
               <tr><td className="pr-2 text-navy-700">Your allowance on savings</td><td className="tabular-nums text-right">{m(a.taxable.psa)} / {m(b.taxable.psa)}</td></tr>
-              <tr><td className="pr-2 text-navy-700">Interest at 0 % (allowances)</td><td className="tabular-nums text-right">{m(a.taxable.free)} / {m(b.taxable.free)}</td></tr>
+              <tr><td className="pr-2 text-navy-700">Interest at 0% (allowances)</td><td className="tabular-nums text-right">{m(a.taxable.free)} / {m(b.taxable.free)}</td></tr>
               <tr><td className="pr-2 text-navy-700">Tax in a taxable account</td><td className="tabular-nums text-right">{m2(a.taxable.tax)} / {m2(b.taxable.tax)}</td></tr>
               <tr><td className="pr-2 text-navy-700">Tax in the {account === 'cash-isa' ? 'cash ISA' : 'investment ISA'}</td><td className="tabular-nums text-right">{m2(a.accountTax)} / {m2(b.accountTax)}</td></tr>
               <tr className="total"><td>Interest you keep, taxable account</td><td className="tabular-nums text-right">{m(a.taxable.net)} / {m(b.taxable.net)}</td></tr>

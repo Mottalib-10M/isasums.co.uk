@@ -19,8 +19,9 @@ export function formatDecimal(value: number, max = 2): string {
   return nf({ maximumFractionDigits: max }).format(value);
 }
 export function formatPercent(value: number, decimals = 1): string {
-  // Toutes langues : espace insécable avant % (RECETTE §7) ; Intl n'en met pas en anglais (« 3.5% »).
-  return nf({ style: 'percent', minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value).replace(/(\d)\s?%/, '$1\u00a0%');
+  // Format de la langue de la page : « 3.5% » en anglais ; espace insécable avant % dans les autres langues (RECETTE §7).
+  const s = nf({ style: 'percent', minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value);
+  return LOCALE_TAG.startsWith('en') ? s : s.replace(/(\d)\s%/, '$1\u00a0%');
 }
 export function parseLocaleNumber(input: string): number {
   const cleaned = input.replace(/[^\d.,-]/g, '');

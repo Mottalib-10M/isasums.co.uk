@@ -9,9 +9,9 @@ export default definePage({
   sources: ['leg_si_1018', 'gov_tfs19', 'gov_tfs22', 'gov_isa_regs_consult', 'leg_isa_regs', 'leg_fa26_s5'],
   slug: 'cash-isa-changes',
   nav: 'Cash ISA changes 2027',
-  card: 'The whole April 2027 reform in one place: dates, the £12,000 ceiling, the transfer ban, the 22 % charge.',
+  card: 'The whole April 2027 reform in one place: dates, the £12,000 ceiling, the transfer ban, the 22% charge.',
   title: 'Cash ISA Changes April 2027: Rules, Dates and Tax Effect',
-  description: 'Cash ISA changes from 6 April 2027 under SI 2026/1018: the £12,000 limit under 65, no transfers from investment ISAs, a 22 % charge on cash held in them.',
+  description: 'Cash ISA changes from 6 April 2027 under SI 2026/1018: the £12,000 limit under 65, no transfers from investment ISAs, a 22% charge on cash held in them.',
   h1: 'Cash ISA changes from April 2027: what the new regulations do',
   intro: 'The cash ISA changes that start in April 2027 were announced in the November 2025 Budget and became law in September 2026. This guide goes through each rule, the dates, and what the savings that no longer fit would cost in tax.',
   resume: (h) => {
@@ -22,7 +22,7 @@ export default definePage({
     { q: 'Do the April 2027 ISA rules affect cash I already hold in a cash ISA?', a: 'No. The regulations limit new subscriptions, not balances. Money paid into cash ISAs up to 5 April 2027, and in any earlier year, stays where it is and its interest remains free of income tax. It can also still be moved between cash ISAs by transfer without using any allowance. Only the yearly amount of fresh cash you can add is reduced for savers under 65.' },
     { q: 'Was the cash ISA reform passed by Parliament or only announced?', a: 'It is law. The Individual Savings Account (Amendment) (No. 2) Regulations 2026 were made on 10 September 2026 and laid before Parliament on 14 September 2026 under the negative procedure, which means they stand unless annulled. They take effect on 6 April 2027. The higher savings tax rates for 2027/28 were set separately by section 5 of the Finance Act 2026.' },
     { q: 'Why did the government lower the cash ISA limit?', a: 'The explanatory memorandum to SI 2026/1018 states the aim as encouraging investment in stocks and shares over cash and better returns for savers. It adds that the transfer ban, the charge on cash in investment ISAs and the money market fund test exist so that the £12,000 ceiling cannot be got round by holding cash or cash-like funds inside a non-cash ISA.' },
-    { q: 'Do the 2027 changes apply to Junior ISAs and Lifetime ISAs?', a: 'The Junior ISA allowance stays at £9,000 and the memorandum states that the new charge on interest from cash held in investment ISAs does not apply to Junior ISAs. The Lifetime ISA keeps its £4,000 yearly limit and 25 % bonus. Both still sit beside the adult cash ceiling: what a person under 65 pays into adult cash ISAs is capped at £12,000.' },
+    { q: 'Do the 2027 changes apply to Junior ISAs and Lifetime ISAs?', a: 'The Junior ISA allowance stays at £9,000 and the memorandum states that the new charge on interest from cash held in investment ISAs does not apply to Junior ISAs. The Lifetime ISA keeps its £4,000 yearly limit and 25% bonus. Both still sit beside the adult cash ceiling: what a person under 65 pays into adult cash ISAs is capped at £12,000.' },
   ],
   body: (h) => {
     const B = h.y(h.Y2).isa, A = h.y(h.Y1).isa, R = h.P.reform;
@@ -30,11 +30,11 @@ export default definePage({
     const timeline: Array<[string, string]> = [
       [h.date(R.budget), 'Budget: cash ISA limit of £12,000 under 65 from April 2027 announced; allowances frozen until April 2031'],
       [h.date(R.financeActAssent), 'Finance Act 2026 receives Royal Assent, setting the 2027/28 savings rates'],
-      [h.date('2026-06-23'), 'Government announces the anti-avoidance rules: transfer ban, 22 % charge, money market fund test'],
+      [h.date('2026-06-23'), 'Government announces the anti-avoidance rules: transfer ban, 22% charge, money market fund test'],
       [`${h.date('2026-06-25')} to ${h.date('2026-08-02')}`, 'Technical consultation on the draft regulations'],
       [h.date(R.isaRegsMade), 'SI 2026/1018 made'],
       [h.date(R.isaRegsLaid), 'SI 2026/1018 laid before Parliament'],
-      [h.date(R.inForce), 'All the new ISA rules and the 22/42/47 % savings rates take effect'],
+      [h.date(R.inForce), 'All the new ISA rules and the 22/42/47% savings rates take effect'],
     ];
     const incomes = [18000, 30000, 45000, 60000, 130000];
     const extra = 8000, rate = 0.04;
@@ -48,7 +48,7 @@ export default definePage({
 <h3>A flat charge on cash held in investment ISAs</h3>
 <p>Investment ISAs often hold some uninvested cash, and managers may pay interest on it. A new regulation 22A makes the ISA manager pay HMRC a flat ${h.pc(charge)} of any interest paid or credited on cash deposits in a stocks and shares or innovative finance ISA. The rate is described as representative of the basic savings rate for ${h.Y2}. It applies whatever your age and whatever your own tax band, and it comes out of the account rather than through your tax return. The ${h.a('stocks-and-shares-isa-cash', 'page on cash inside a stocks and shares ISA')} has the sums.</p>
 <h3>Money market funds</h3>
-<p>Money market funds become a named qualifying investment for stocks and shares ISAs, but they may not make up 100 % of the value of the non-cash investments in the account. An ISA that holds nothing but money market funds would act like a cash ISA paying tax-free interest, which is exactly what the ceiling is meant to stop. Managers will also report to HMRC the value held in money market funds.</p>
+<p>Money market funds become a named qualifying investment for stocks and shares ISAs, but they may not make up 100% of the value of the non-cash investments in the account. An ISA that holds nothing but money market funds would act like a cash ISA paying tax-free interest, which is exactly what the ceiling is meant to stop. Managers will also report to HMRC the value held in money market funds.</p>
 <h3>Flexible ISAs</h3>
 <p>Under a flexible cash ISA, money taken out can be replaced in the same tax year without counting as a new subscription. From April 2027 regulation 5DDB is amended so that money put back into a cash ISA in this way may not take you above the cash ceiling. The ${h.a('flexible-isa', 'flexible ISA page')} works through examples.</p>
 <h2>The timeline</h2>

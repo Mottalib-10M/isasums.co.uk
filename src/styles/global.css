@@ -38,6 +38,10 @@ h1, h2, h3, h4 { hyphens: auto; overflow-wrap: break-word; }
   main :not(.overflow-x-auto) > table { display: block; }
   .tableau-defile { box-shadow: inset -14px 0 12px -12px rgb(0 0 0 / .3); }
   .tableau-defile.fin { box-shadow: none; }
+  /* Indice « faites glisser » : attribut posé par le script de fin de BaseLayout sur le cadre qui déborde, texte écrit ici (jamais d'élément inséré dans un îlot React). */
+  [data-indice-defilement]::before { content: "Swipe to see every column \2192"; display: block; position: sticky; left: 0; padding: 0 0 .15rem; line-height: 1.2; font-size: .85rem; font-weight: 600; color: #012169; white-space: nowrap; }
+  /* L'indice tient lieu de marge au-dessus du tableau : sans cela, marge + indice laissaient 67 px avant le tableau. */
+  main .prose .overflow-x-auto[data-indice-defilement], main .overflow-x-auto[data-indice-defilement] { margin-top: .5rem; }
 }
 
 /* Aide d'un champ (RECETTE §10.3) : dans une rangée à deux champs, si le voisin de droite n'a pas
@@ -115,7 +119,7 @@ main [data-outil] :is([class*="text-navy-4"],[class*="text-navy-5"],[class*="tex
 /* Chiffres-résultats grands, dans l'accent, sur fond teinté */
 main [aria-live] :is([class*="text-2xl"],[class*="text-3xl"],[class*="text-4xl"]):not([class*="text-white"]), main [data-resultat] :is([class*="text-2xl"],[class*="text-3xl"]) { font-size:2.1rem; line-height:1.15; color:#C8102E; background:#EDEFF4; border-radius:8px; padding:.05em .3em; }
 /* Sections alternées blanc / teinte */
-main [data-outil] ~ :is(div,section):nth-of-type(odd) { background:#DBE0EA; box-shadow:0 0 0 100vmax #DBE0EA; clip-path:inset(0 -100vmax); padding-top:1.5rem; padding-bottom:1.5rem; }
+main [data-bandeau]:has([data-outil]) ~ div > :is(div:nth-of-type(even),section:nth-of-type(odd)), main [data-bandeau]:has([data-outil]) ~ div > article > :is(div:nth-of-type(even),section:nth-of-type(odd)) { background:#DBE0EA; box-shadow:0 0 0 100vmax #DBE0EA; clip-path:inset(0 -100vmax); padding-top:1.5rem; padding-bottom:1.5rem; }
 main .prose h2, main section > h2, main h2.text-2xl { color:#012169; border-left:8px solid #C8102E; padding-left:.6rem; }
 main h3 { color:#012169; }
 main :is(div,section) :is([class*="text-navy-4"],[class*="text-navy-5"],[class*="text-gray-4"],[class*="text-gray-5"],[class*="text-slate-4"],[class*="text-slate-5"]):not([data-outil] *):not(header *):not(main header:has(> h1) *):not(main header:has(> h1)) { color:#334155; }
@@ -142,3 +146,18 @@ footer, footer *:not(svg):not(path) { color:#E5E7EB; border-color:rgba(255,255,2
 footer a { color:#fff; text-decoration:underline; text-decoration-color:#C8102E; }
 footer [class*="bg-"]:not([aria-hidden]) { background:transparent; }
 main [data-outil] :is([data-chrome],[data-outil]) :is(p,span,div,strong,output,dd):is([class*="text-3xl"],[class*="text-4xl"],[class*="text-5xl"]):not([class*="text-white"]):not([class*="bg-accent-5"]):not([class*="bg-accent-6"]):not([class*="bg-accent-7"]):not(h1), main [data-outil][data-chrome] :is(p,span,div,strong,output,dd):is([class*="text-3xl"],[class*="text-4xl"],[class*="text-5xl"]):not([class*="text-white"]):not([class*="bg-accent-5"]):not([class*="bg-accent-6"]):not([class*="bg-accent-7"]):not(h1) { color:#C8102E; }
+
+/* Bandeau unique (recette du 2026-11-28) : fil d'Ariane, titre, chapeau et, s'il ouvre la page, le simulateur dans un seul
+   conteneur peint [data-bandeau], sur toutes les pages. Avant : fil d'Ariane sur un ruban blanc au-dessus du bandeau (blanc sur
+   blanc, « hors du bandeau »), pages légales sans bandeau, et titre puis simulateur peints chacun jusqu'aux bords (couture). */
+main [data-bandeau] { background:#012169; }
+main [data-bandeau] :is(a,span,li,p,h1,time,small,strong):not([data-outil] *) { color:#fff; }
+main [data-bandeau] a:not([data-outil] *) { text-decoration:underline; text-decoration-color:#C8102E; text-decoration-thickness:2px; text-underline-offset:3px; }
+main [data-bandeau] header:has(> h1) { background:transparent; box-shadow:none; clip-path:none; padding:0; margin:0; }
+main [data-bandeau] [data-outil] { background:transparent; box-shadow:none; clip-path:none; padding-bottom:0; margin-bottom:0; }
+main [data-bandeau] > div { padding-bottom:1.5rem; }
+/* Bouton du menu ouvert : fond de survol clair sous un texte blanc (contraste 1,0) -> voile blanc léger */
+header nav[aria-label] .nav-dropdown-trigger:hover, header nav[aria-label] > div > div > a:hover { background:rgba(255,255,255,.14); }
+/* Simulateur à deux colonnes : la colonne courte suit la lecture au lieu de laisser un grand vide dessous. Écran assez haut seulement. */
+@media (min-width: 1024px) and (min-height: 720px) { main .grid > :is(form, [aria-live]) { position: sticky; top: 6rem; align-self: start; } }
+main [data-bandeau] .rechner { margin-bottom:0; }

@@ -8,11 +8,11 @@
  *     rate limits (s.10(6), FA 2004 s.192(4));
  *  2. the allowance is set against non-savings income first (s.25), then against savings;
  *  3. savings sit on top of non-savings income: the part inside the lowest £5,000 of taxable income is
- *     taxed at the 0 % starting rate (s.12, starting rate limit frozen by FA 2026 s.9);
+ *     taxed at the 0% starting rate (s.12, starting rate limit frozen by FA 2026 s.9);
  *  4. the Personal Savings Allowance, £1,000, £500 or nil according to the highest band reached
  *     (s.12B), is taxed at the savings nil rate (s.12A); it still uses up band space;
  *  5. what is left is taxed at the savings basic, higher or additional rate according to its place in
- *     the bands (s.11D): 20/40/45 % in 2026/27 (FA 2026 s.3), 22/42/47 % in 2027/28 (FA 2026 s.5).
+ *     the bands (s.11D): 20/40/45% in 2026/27 (FA 2026 s.3), 22/42/47% in 2027/28 (FA 2026 s.5).
  *  Scottish taxpayers: savings use the UK bands and the UK test for the allowance (s.11D(6),
  *  s.12B(8)), so the tax on interest is the same; only the knock-on of a tapered allowance on wages is
  *  priced at Scottish rates.

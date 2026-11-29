@@ -61,7 +61,7 @@ export function flexibleRoom(year: YearKey, paidIn: number, withdrawn: number, f
 const L = P.lisa;
 export interface LisaYear { age: number; paid: number; bonus: number; value: number }
 export interface LisaResult { years: LisaYear[]; paid: number; bonus: number; value: number; growth: number; stoppedAt50: boolean; tooOldToOpen: boolean }
-/** Lifetime ISA year by year: payments until the day before 50, a 25 % bonus capped at £1,000 a year, growth on the pot. */
+/** Lifetime ISA year by year: payments until the day before 50, a 25% bonus capped at £1,000 a year, growth on the pot. */
 export function lisaProjection(ageNow: number, annual: number, years: number, growth: number, startValue = 0): LisaResult {
   const pay = Math.min(clamp0(annual), L.annual);
   const tooOldToOpen = ageNow >= L.openBeforeAge && startValue === 0;
@@ -78,10 +78,10 @@ export function lisaProjection(ageNow: number, annual: number, years: number, gr
   }
   return { years: out, paid, bonus, value, growth: value - paid - bonus - clamp0(startValue), stoppedAt50: stopped, tooOldToOpen };
 }
-/** What the 25 % withdrawal charge takes when money leaves a Lifetime ISA for another reason. */
+/** What the 25% withdrawal charge takes when money leaves a Lifetime ISA for another reason. */
 export function lisaCharge(withdrawal: number) {
   const w = clamp0(withdrawal), charge = w * L.withdrawalCharge, received = w - charge;
-  // Of £1 of own money, £1.25 goes in; 75 % of £1.25 comes out: 6.25 % of own money is lost.
+  // Of £1 of own money, £1.25 goes in; 75% of £1.25 comes out: 6.25% of own money is lost.
   const ownMoneyLoss = 1 - (1 + L.bonusRate) * (1 - L.withdrawalCharge);
   return { withdrawal: w, charge, received, ownMoneyLoss };
 }

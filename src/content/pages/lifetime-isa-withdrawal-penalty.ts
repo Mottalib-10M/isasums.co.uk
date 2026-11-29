@@ -9,10 +9,10 @@ export default definePage({
   sources: ['gov_lisa_withdraw', 'gov_lisa'],
   slug: 'lifetime-isa-withdrawal-penalty',
   nav: 'Lifetime ISA withdrawal charge',
-  card: 'Why the 25 % charge costs more than the bonus, and how much to take out to get the cash you need.',
-  title: 'Lifetime ISA Withdrawal Penalty: the 25 % Charge Worked Out',
-  description: 'Lifetime ISA withdrawal penalty: the 25 % charge takes the bonus and 6.25 % of your own money. See what you get back and what to withdraw for the cash you need.',
-  h1: 'Lifetime ISA withdrawal penalty: what the 25 % charge takes',
+  card: 'Why the 25% charge costs more than the bonus, and how much to take out to get the cash you need.',
+  title: 'Lifetime ISA Withdrawal Penalty: the 25% Charge Worked Out',
+  description: 'Lifetime ISA withdrawal penalty: the 25% charge takes the bonus and 6.25% of your own money. See what you get back and what to withdraw for the cash you need.',
+  h1: 'Lifetime ISA withdrawal penalty: what the 25% charge takes',
   intro: 'Enter what you paid in yourself and the cash you need. The tool applies the Lifetime ISA withdrawal penalty to the whole amount withdrawn, bonus included, and grosses up the withdrawal so the sum left in hand is the one you asked for.',
   resume: (h) => {
     const L = h.P.lisa;
@@ -22,7 +22,7 @@ export default definePage({
   faqs: (h) => [
     { q: 'Why does the Lifetime ISA charge take back more than the bonus?', a: `The bonus is ${h.pc(h.P.lisa.bonusRate)} of what you pay in, while the charge is ${h.pc(h.P.lisa.withdrawalCharge)} of a larger figure: your payments plus the bonus. On ${h.m(100)} of your money the pot holds ${h.m(125)}, and a quarter of ${h.m(125)} is ${h.m2(31.25)}. You get ${h.m2(93.75)} back, so ${h.m2(6.25)} of every ${h.m(100)} you paid in is lost.` },
     { q: 'Is there a charge if my Lifetime ISA house purchase falls through?', a: 'Not when the money returns in full. Under the GOV.UK rules for conveyancers, if the purchase does not go ahead within 90 days of the conveyancer receiving the funds, the conveyancer sends the whole amount back to the Lifetime ISA manager. A charge applies only to any shortfall between what was withdrawn and what is returned.' },
-    { q: 'Can growth in a Lifetime ISA make up for the withdrawal charge?', a: `It can. The charge takes ${h.pc(h.I.lisaCharge(1).ownMoneyLoss, 2)} of your own money only when the pot has not grown. Once growth lifts the pot by about 6.7 % above payments plus bonus, three quarters of it equals what you put in. Losses in a stocks and shares Lifetime ISA work the other way and deepen the cut.` },
+    { q: 'Can growth in a Lifetime ISA make up for the withdrawal charge?', a: `It can. The charge takes ${h.pc(h.I.lisaCharge(1).ownMoneyLoss, 2)} of your own money only when the pot has not grown. Once growth lifts the pot by about 6.7% above payments plus bonus, three quarters of it equals what you put in. Losses in a stocks and shares Lifetime ISA work the other way and deepen the cut.` },
     { q: 'Does the Lifetime ISA charge apply after the holder dies?', a: 'No. GOV.UK states there is no charge to withdraw the funds or assets after the account holder dies; the account ends on the date of death and the money passes as part of the estate. The same freedom applies at age 60 and over, and for someone who is terminally ill with less than 12 months to live.' },
   ],
   body: (h) => {
@@ -39,7 +39,7 @@ ${h.table(['Your payments', 'Pot with bonus', 'Charge', 'You receive', 'Below yo
 <p>The last column grows in step with the pot: ${h.m(12000)} of savings, three years of full payments, leaves the saver ${h.m(12000 - h.I.lisaCharge(15000).received)} short. That shortfall is the real price of leaving, on top of the bonus that disappears.</p>
 <h2>Getting a set amount in hand</h2>
 <p>A partial withdrawal is charged on the sum taken out, so the account must release more than the cash you need. Dividing the target by 0.75 gives the gross withdrawal. GOV.UK uses ${h.m(160)} to raise ${h.m(120)}; the same arithmetic gives these figures.</p>
-${h.table(['Cash needed', 'Withdraw', 'Charge'], need, 'Gross withdrawal needed for a net amount, 25 % charge.', ['r', 'r', 'r'])}
+${h.table(['Cash needed', 'Withdraw', 'Charge'], need, 'Gross withdrawal needed for a net amount, 25% charge.', ['r', 'r', 'r'])}
 <p>Take a saver who has paid in ${h.m(12000)} over three years and holds ${h.m(15000)} with the bonus. To have ${h.m(5000)} in hand, the account has to release ${h.m(h.I.lisaGrossFor(5000))}, of which ${h.m(h.I.lisaGrossFor(5000) - 5000)} goes in the charge. The other ${h.m(15000 - h.I.lisaGrossFor(5000))} stays in the Lifetime ISA, still carrying its bonus and still free of the charge if it is later used for a qualifying home or kept until ${L.accessAge}. A partial withdrawal therefore limits the loss to the money actually taken, which the calculator above shows line by line.</p>
 <h2>Growth changes the result</h2>
 <p>Interest or investment growth is also inside the pot, so it is charged too, but it can offset the loss. The table follows three years of ${h.m(L.annual)} payments from age 30 and a full withdrawal at the end.</p>

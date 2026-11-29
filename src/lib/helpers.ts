@@ -35,7 +35,7 @@ export function helpers(strict = false) {
     /** £2,362.90 (pence kept). */
     m2,
     num: (n: number) => formatNumber(n, 0),
-    /** 25 %, 4.35 % (decimals only when needed). */
+    /** 25%, 4.35% (decimals only when needed). */
     pc,
     /** “6 April 2027” from an ISO date. */
     date: (iso: string) => displayDate(iso, 'en-GB'),

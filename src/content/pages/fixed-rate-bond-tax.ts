@@ -11,7 +11,7 @@ export default definePage({
   nav: 'Tax on fixed rate bonds',
   card: 'When bond interest is taxed, and what a maturity date either side of 6 April 2027 does to the bill.',
   title: 'Fixed Rate Bond Tax: the Year Your Interest Is Taxed In',
-  description: 'Fixed rate bond tax: interest counts in the year it is paid or made available, so a bond paying at maturity can use a whole allowance, then 22 % from 2027.',
+  description: 'Fixed rate bond tax: interest counts in the year it is paid or made available, so a bond paying at maturity can use a whole allowance, then 22% from 2027.',
   h1: 'Tax on fixed rate bonds: annual interest or one payment at the end',
   intro: 'Enter your other income, the interest the bond pays at maturity and any other taxable interest in that year. The tool works out the tax on the same fixed rate bond payment in 2026/27 and in 2027/28.',
   resume: (h) => {
