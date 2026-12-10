@@ -6,7 +6,7 @@ export default definePage({
   order: 19,
   tool: { kind: 'mini:pensioner' },
   related: ['starting-rate-for-savings', 'isa-over-65', 'savings-interest-tax-code', 'savings-100000'],
-  sources: ['gov_state_pension', 'gov_savings_free', 'leg_fa26_s9', 'leg_fa26_s10', 'leg_si_1018', 'fscs'],
+  sources: ['gov_state_pension', 'gov_savings_free', 'leg_fa26_s9', 'leg_fa26_s10', 'leg_si_1218', 'fscs'],
   slug: 'savings-tax-pensioners',
   nav: 'Savings tax for pensioners',
   card: 'State Pension, private pension and interest: how much retired savers can earn before any tax.',
@@ -24,7 +24,7 @@ export default definePage({
   faqs: (h) => [
     { q: 'Is the State Pension counted when working out tax on my savings interest?', a: `Yes. The State Pension is taxable income, even though no tax is taken from it when it is paid. It uses the Personal Allowance first, and any part above the allowance reduces the starting rate for savings. Private and workplace pensions are added to it in the same way, before the interest is considered.` },
     { q: 'How do pensioners with no tax code pay tax on savings interest?', a: `Where there is no private or workplace pension carrying a tax code, HMRC cannot adjust a code to collect the tax. GOV.UK says it may then send a Simple Assessment letter setting out what is owed and how to pay. Someone who owes tax on interest but has no letter by 31 March after the tax year is asked to contact HMRC.` },
-    { q: 'Do savers over 65 still get the £20,000 cash ISA limit after April 2027?', a: `Yes. Under SI 2026/1018 the ${h.m(h.y(h.Y2).isa.cashUnder65)} cash limit applies only in a tax year in which the saver is 64 or under on 5 April. From the tax year in which you reach 65, the whole ${h.m(h.y(h.Y2).isa.cashFrom65)} can go into cash ISAs, and transfers from stocks and shares ISAs into cash remain possible.` },
+    { q: 'Do savers over 65 still get the £20,000 cash ISA limit after April 2027?', a: `Yes, and so does everyone else. SI 2026/1018 would have cut the cash limit to ${h.m(h.P.reform.scrappedCashUnder65)} for anyone 64 or under on 5 April, but it was revoked by SI 2026/1218 in November 2026. In ${h.Y2} the whole ${h.m(h.y(h.Y2).isa.overall)} can go into cash ISAs at any age, and transfers from stocks and shares ISAs into cash remain possible.` },
     { q: 'Will a rising pension make my savings interest taxable?', a: `It can. The Personal Allowance and the ${h.m(h.y(h.Y1).startingRateLimit)} starting rate limit are frozen to 2030/31, so each increase in pensions uses up a little more of the 0% band. A saver whose interest was fully covered one year can find part of it taxable a few years later, with no change in the savings themselves.` },
   ],
   body: (h) => {
@@ -41,7 +41,7 @@ ${h.table(['Pensions a year', 'Interest tax free in all', 'Balance at 4% that ea
 <h2>Collection without a payslip</h2>
 <p>When a pensioner has a private or workplace pension, tax on interest is normally collected through the tax code on that pension, in the same way as for an employee. When the only income is the State Pension, there may be no code to change, and HMRC uses a Simple Assessment letter instead. The ${h.a('savings-interest-tax-code', 'tax code page')} sets out both routes and their timing.</p>
 <h2>The ISA rules from April 2027</h2>
-<p>The cash ISA reform of ${h.src('leg_si_1018', 'SI 2026/1018')} treats savers differently by age. In any tax year in which you are 64 or under on 5 April, at most ${h.m(h.y(h.Y2).isa.cashUnder65)} can go into cash ISAs. From the tax year in which you turn 65, the full ${h.m(h.y(h.Y2).isa.cashFrom65)} can be paid into cash. The ${h.a('isa-over-65', 'page for savers over 65')} gives birth dates and the first year that applies. Cash already in ISAs stays tax free.</p>
+<p>The cash ISA reform planned for 6 April 2027 would have treated savers differently by age, with ${h.m(h.P.reform.scrappedCashUnder65)} of cash a year for anyone 64 or under on 5 April and ${h.m(h.y(h.Y2).isa.overall)} from the year of their 65th birthday. ${h.src('leg_si_1218', 'SI 2026/1218')} revoked it before it started, so the full ${h.m(h.y(h.Y2).isa.overall)} can be paid into cash at any age in ${h.Y2}. The ${h.a('isa-over-65', 'page for savers over 65')} sets out what the age test would have meant. Cash already in ISAs stays tax free.</p>
 <h2>Large deposits</h2>
 <p>Retired savers often hold larger cash balances than working ones. Deposits are protected by the ${h.src('fscs', 'Financial Services Compensation Scheme')} up to ${h.m(h.P.fscs.limit)} per person per banking licence, a limit that is separate from any tax question. The ${h.a('savings-100000', 'page on £100,000 of savings')} follows a retired basic rate taxpayer with that sum through both tax years.</p>`;
   },

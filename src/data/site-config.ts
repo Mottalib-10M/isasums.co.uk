@@ -8,14 +8,15 @@ export const CURRENCY = 'GBP';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-10-19';
+/** Date du dernier vrai changement du contenu, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of ISA and savings tax calculators for the United Kingdom"};
-export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners builds ISA Sums from the law itself: the Income Tax Act 2007 as amended by the Finance Act 2026, the ISA Regulations 1998 and SI 2026/1018, read on legislation.gov.uk, with HMRC guidance on GOV.UK and NS&I's monthly Premium Bonds prize allocation. Its engine applies the Personal Allowance, the £5,000 starting rate for savings and the Personal Savings Allowance in statutory order for 2026/27 and 2027/28, and is tested on HMRC's worked examples. No bank, platform or adviser pays for the site."};
+export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners builds ISA Sums from the law itself: the Income Tax Act 2007 as amended by the Finance Act 2026, the ISA Regulations 1998 as amended in 2026, read on legislation.gov.uk, with the Budget 2026 announcements, with HMRC guidance on GOV.UK and NS&I's monthly Premium Bonds prize allocation. Its engine applies the Personal Allowance, the £5,000 starting rate for savings and the Personal Savings Allowance in statutory order for 2026/27 and 2027/28, and is tested on HMRC's worked examples. No bank, platform or adviser pays for the site."};
 /** Sujets sur lesquels l'editeur est competent (schema.org knowsAbout). Ce sont les
  *  themes reellement traites par le site, pas une liste de mots-cles : un sujet
  *  declare ici sans page qui le couvre est une declaration fausse. */
-export const KNOWS_ABOUT: Record<string, string[]> = {"en": ["Individual Savings Accounts and the annual ISA allowance", "Cash ISA limit from April 2027", "Lifetime ISA bonus and withdrawal charge", "Junior ISA", "Personal Savings Allowance and the starting rate for savings", "Savings rates of income tax for 2027/28", "Premium Bonds prize fund rate and odds"]};
+export const KNOWS_ABOUT: Record<string, string[]> = {"en": ["Individual Savings Accounts and the annual ISA allowance", "Cash ISA limit and the 2027 reform that was scrapped", "Lifetime ISA bonus and withdrawal charge", "Junior ISA", "Personal Savings Allowance and the starting rate for savings", "Savings rates of income tax for 2027/28", "Premium Bonds prize fund rate and odds"]};
 export const CONTACT_EMAIL = "contact@isasums.co.uk";
 export const THEME_COLOR = '#0F5A47';
 export const LOGO_SYMBOL = 'ISA';

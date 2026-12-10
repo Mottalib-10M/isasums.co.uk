@@ -1,11 +1,11 @@
 /**
  * Engine tests. Official cases first (GOV.UK worked examples, read on 19 October 2026), then the edges
  * of each rule: the starting rate, the £1,000 / £500 / nil allowance, the band cliff, the £100,000 taper,
- * Scotland, the 2027/28 rates and the ISA rules of SI 2026/1018.
+ * Scotland, the 2027/28 rates announced at Budget 2026 and the ISA rules (SI 2026/1018 revoked by SI 2026/1218).
  */
 import { describe, it, expect } from 'vitest';
 import { interestTax, incomeTax, taxFreeInterest, personalAllowance, compare, grossEquivalentRate, accountTax } from '../src/lib/engine/savings';
-import { ageAtEndOfYear, cashLimit, firstYearFullCash, allowance, flexibleRoom, lisaProjection, lisaCharge, lisaGrossFor, juniorProjection } from '../src/lib/engine/isa';
+import { cashLimit, allowance, flexibleRoom, lisaProjection, lisaCharge, lisaGrossFor, lisaOverCapCharge, juniorProjection } from '../src/lib/engine/isa';
 import { impliedRate, prizeChance, odds, simulate, ELIGIBLE } from '../src/lib/engine/premium';
 import { P } from '../src/lib/engine/params';
 
@@ -20,20 +20,20 @@ describe('GOV.UK worked examples (Tax on savings interest)', () => {
   it('allowance: a basic rate taxpayer with £1,300 interest pays £60', () => {
     expect(t('2026/27', 30000, 1300)).toBe(60);
   });
-  it('the same interest in 2027/28 is taxed at 22 %: £66', () => {
-    expect(t('2027/28', 30000, 1300)).toBe(66);
+  it('the same interest in 2027/28 is taxed at 24 % (Budget 2026): £72', () => {
+    expect(t('2027/28', 30000, 1300)).toBe(72);
   });
 });
 
 describe('Personal Savings Allowance by band (ITA 2007 s.12B)', () => {
-  it('higher rate: £500 free, then 40 % (42 % in 2027/28)', () => {
+  it('higher rate: £500 free, then 40 % (44 % in 2027/28)', () => {
     expect(t('2026/27', 60000, 2000)).toBe(600);
-    expect(t('2027/28', 60000, 2000)).toBe(630);
+    expect(t('2027/28', 60000, 2000)).toBe(660);
     expect(interestTax('2026/27', 60000, 2000).psa).toBe(500);
   });
-  it('additional rate: no allowance, 45 % then 47 %', () => {
+  it('additional rate: no allowance, 45 % then 49 %', () => {
     expect(t('2026/27', 150000, 1000)).toBe(450);
-    expect(t('2027/28', 150000, 1000)).toBe(470);
+    expect(t('2027/28', 150000, 1000)).toBe(490);
   });
   it('the cliff: interest that crosses £50,270 halves the allowance', () => {
     // £49,000 wages: taxable 36,430; £2,000 interest takes the total to 38,430, above the 37,700 limit.
@@ -93,14 +93,15 @@ describe('Scotland (ITA 2007 s.11D(6), s.12B(8))', () => {
 });
 
 describe('Accounts and comparison', () => {
-  it('cash ISA pays no tax; cash in a stocks and shares ISA pays the 22 % charge only from 2027/28', () => {
+  it('no tax in either ISA in both years: the 22 % charge on cash in investment ISAs was revoked (SI 2026/1218)', () => {
     expect(accountTax('2026/27', 'cash-isa', 60000, 1000)).toBe(0);
     expect(accountTax('2026/27', 'investment-isa-cash', 60000, 1000)).toBe(0);
-    expect(accountTax('2027/28', 'investment-isa-cash', 60000, 1000)).toBe(220);
+    expect(accountTax('2027/28', 'investment-isa-cash', 60000, 1000)).toBe(0);
+    expect(accountTax('2027/28', 'cash-isa', 60000, 1000)).toBe(0);
   });
   it('compare returns both years', () => {
     const c = compare({ nonSavings: 60000, balance: 50000, rate: 0.04, account: 'cash-isa' });
-    expect(c.map((x) => Math.round(x.isaGain))).toEqual([600, 630]);
+    expect(c.map((x) => Math.round(x.isaGain))).toEqual([600, 660]);
   });
   it('gross equivalent rate: a higher rate payer needs more than the net target', () => {
     const g = grossEquivalentRate('2026/27', 60000, 50000, 2000);
@@ -109,23 +110,22 @@ describe('Accounts and comparison', () => {
   });
 });
 
-describe('ISA rules (GOV.UK, SI 2026/1018)', () => {
+describe('ISA rules (GOV.UK, SI 2026/1218)', () => {
   it('flexible ISA, GOV.UK example: £10,000 in, £3,000 out', () => {
     expect(flexibleRoom('2026/27', 10000, 3000, true).room).toBe(13000);
     expect(flexibleRoom('2026/27', 10000, 3000, false).room).toBe(10000);
   });
   it('GOV.UK example 2: £11,000 cash, £2,000 shares, £3,000 innovative, £4,000 Lifetime ISA uses the £20,000', () => {
-    const r = allowance({ year: '2026/27', cash: 11000, investments: 2000, innovative: 3000, lifetime: 4000, ageAtEnd: 40 });
+    const r = allowance({ year: '2026/27', cash: 11000, investments: 2000, innovative: 3000, lifetime: 4000 });
     expect(r.left).toBe(0); expect(r.overBy).toBe(0);
   });
-  it('cash limit from 6 April 2027: £12,000 if 64 or under on 5 April 2028', () => {
-    expect(cashLimit('2027/28', ageAtEndOfYear('2027/28', 1963, 4, 5))).toBe(20000);
-    expect(cashLimit('2027/28', ageAtEndOfYear('2027/28', 1963, 4, 6))).toBe(12000);
-    expect(cashLimit('2026/27', 30)).toBe(20000);
-    expect(firstYearFullCash(1970, 6).label).toBe('2035/36');
+  it('cash ISA limit stays £20,000 at every age in 2027/28 (SI 2026/1018 revoked)', () => {
+    expect(cashLimit('2026/27')).toBe(20000);
+    expect(cashLimit('2027/28')).toBe(20000);
   });
-  it('£15,000 into cash in 2027/28 at 50 is £3,000 over', () => {
-    expect(allowance({ year: '2027/28', cash: 15000, investments: 0, lifetime: 0, ageAtEnd: 50 }).cashOverBy).toBe(3000);
+  it('£15,000 into cash in 2027/28 is within the limit; £21,000 is £1,000 over', () => {
+    expect(allowance({ year: '2027/28', cash: 15000, investments: 0, lifetime: 0 }).cashOverBy).toBe(0);
+    expect(allowance({ year: '2027/28', cash: 21000, investments: 0, lifetime: 0 }).overBy).toBe(1000);
   });
 });
 
@@ -133,6 +133,10 @@ describe('Lifetime ISA (GOV.UK examples)', () => {
   it('£800 + £200 bonus withdrawn early leaves £750', () => {
     expect(lisaCharge(1000).received).toBe(750);
     expect(lisaCharge(1000).ownMoneyLoss).toBeCloseTo(0.0625, 10);
+  });
+  it('first home above £450,000 from 29 October 2026: 20 % charge, £24,000 pot leaves £19,200', () => {
+    expect(lisaOverCapCharge(24000).charge).toBe(4800);
+    expect(lisaOverCapCharge(24000).received).toBe(19200);
   });
   it('to cover a £120 bill you withdraw £160', () => {
     expect(lisaGrossFor(120)).toBe(160);

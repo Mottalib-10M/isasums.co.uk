@@ -6,7 +6,7 @@ export default definePage({
   order: 40,
   tool: { kind: 'mini:lisa' },
   related: ['lifetime-isa-withdrawal-penalty', 'lifetime-isa-house-price-limit', 'lifetime-isa-retirement', 'home'],
-  sources: ['gov_lisa', 'gov_lisa_withdraw', 'gov_stats', 'gov_ftb_isa'],
+  sources: ['gov_lisa', 'gov_lisa_withdraw', 'gov_stats', 'gov_tfs24', 'gov_ftb_isa'],
   slug: 'lifetime-isa',
   nav: 'Lifetime ISA',
   card: 'The 25% bonus year by year, the ages that open and close the account, and what the pot can reach.',
@@ -21,9 +21,9 @@ export default definePage({
   },
   faqs: (h) => [
     { q: 'Can I open a Lifetime ISA at 39 and keep paying in after 40?', a: `Yes. The age limit applies to opening the account and making the first payment: you must be at least ${h.P.lisa.openMinAge} and under ${h.P.lisa.openBeforeAge}. Once it is open, payments and the ${h.pc(h.P.lisa.bonusRate)} bonus carry on every year until you turn ${h.P.lisa.payUntilAge}. Someone who opens it the month before turning 40 can therefore pay in for eleven tax years at most, up to ${h.m(h.P.lisa.annual * 11)} of their own money in total.` },
-    { q: 'Does a Lifetime ISA payment reduce what I can put in a cash ISA?', a: `It reduces the overall total, not a separate pot. The ${h.m(h.P.lisa.annual)} paid into a Lifetime ISA is part of the ${h.m(h.y(h.Y1).isa.overall)} yearly allowance, so a full Lifetime ISA year leaves ${h.m(h.y(h.Y1).isa.overall - h.P.lisa.annual)} for other ISAs. From 6 April 2027 the separate cash ISA cap of ${h.m(h.y(h.Y2).isa.cashUnder65)} for under-65s still fits inside what remains.` },
+    { q: 'Does a Lifetime ISA payment reduce what I can put in a cash ISA?', a: `It reduces the overall total, not a separate pot. The ${h.m(h.P.lisa.annual)} paid into a Lifetime ISA is part of the ${h.m(h.y(h.Y1).isa.overall)} yearly allowance, so a full Lifetime ISA year leaves ${h.m(h.y(h.Y1).isa.overall - h.P.lisa.annual)} for other ISAs. All of that can go into cash, in ${h.Y2} too, since the planned cash cap for under-65s was revoked.` },
     { q: 'Can two people buying together each use a Lifetime ISA?', a: 'Yes. GOV.UK says that when the person you buy with also has a Lifetime ISA, you can both use your savings and bonuses, as long as each of you is a first-time buyer and meets every condition. Each account has its own bonus of up to £1,000 a year, so a couple can build two pots side by side for the same home.' },
-    { q: 'Will the Lifetime ISA close if the First Time Buyer ISA goes ahead?', a: `Not on what has been published so far. The government consulted from ${h.date(h.P.ftbIsa.consultationOpened)} to ${h.date(h.P.ftbIsa.consultationClosed)} on a First Time Buyer ISA that would replace the Lifetime ISA for new savers. No launch date and no price cap have been set, and meanwhile the Lifetime ISA can still be opened and paid into under its current rules.` },
+    { q: 'Will the Lifetime ISA close if the First Time Buyer ISA goes ahead?', a: `Not for existing holders on what has been published. The Budget of ${h.date(h.P.ftbIsa.announced)} announced a First Time Buyer ISA from April 2029: ${h.m(h.P.ftbIsa.annual)} a year, a ${h.pc(h.P.ftbIsa.bonusRate)} bonus capped at ${h.m(h.P.ftbIsa.bonusCap)} in all, a ${h.m(h.P.ftbIsa.priceCap)} price cap, and no transfers from Lifetime ISAs. Its legislation is still to come; meanwhile the Lifetime ISA works under its current rules.` },
   ],
   body: (h) => {
     const L = h.P.lisa;
@@ -45,6 +45,6 @@ ${h.table(['Age at opening', 'Years of payments', 'Most you can pay in', 'Most b
 <p>Leaving early for any other reason costs ${h.pc(L.withdrawalCharge)} of the amount withdrawn, bonus included. That takes back more than the bonus: the ${h.a('lifetime-isa-withdrawal-penalty', 'withdrawal charge page')} shows why you end up below what you paid in.</p>
 <h2>How many people use it</h2>
 <p>HMRC counted ${h.num(L.houseWithdrawals2526)} withdrawals to buy a home in 2025/26, with an average of ${h.m(L.avgHouseWithdrawal2526)} each (${h.src('gov_stats', 'HMRC annual savings statistics, September 2026')}). That average is close to four years of full payments plus the bonus, which matches how most buyers use the account: a few years of saving, then one withdrawal at completion.</p>
-<p>A First Time Buyer ISA was put to consultation in 2026 as a possible successor for new savers (${h.src('gov_ftb_isa', 'GOV.UK, First Time Buyer ISA consultation')}). Its price cap and start date are not set, and existing Lifetime ISAs are not closed by it.</p>`;
+<p>A First Time Buyer ISA was put to consultation in 2026 as a successor for new savers (${h.src('gov_ftb_isa', 'GOV.UK, First Time Buyer ISA consultation')}), and the Budget of ${h.date(h.P.ftbIsa.announced)} set its terms (${h.src('gov_tfs24', 'HMRC newsletter 24')}): a start in April 2029, ${h.m(h.P.ftbIsa.annual)} a year, a ${h.pc(h.P.ftbIsa.bonusRate)} bonus capped at ${h.m(h.P.ftbIsa.bonusCap)} in all, the same ${h.m(h.P.ftbIsa.priceCap)} price cap, and no transfers in from Lifetime ISAs. These are announcements awaiting legislation. Existing Lifetime ISAs are not closed by it, and since ${h.date(h.P.lisa.overCapFrom)} a first-home withdrawal above the price cap bears ${h.pc(h.P.lisa.overCapCharge)} instead of ${h.pc(h.P.lisa.withdrawalCharge)}.</p>`;
   },
 });

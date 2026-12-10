@@ -12,7 +12,8 @@
  *  4. the Personal Savings Allowance, £1,000, £500 or nil according to the highest band reached
  *     (s.12B), is taxed at the savings nil rate (s.12A); it still uses up band space;
  *  5. what is left is taxed at the savings basic, higher or additional rate according to its place in
- *     the bands (s.11D): 20/40/45% in 2026/27 (FA 2026 s.3), 22/42/47% in 2027/28 (FA 2026 s.5).
+ *     the bands (s.11D): 20/40/45% in 2026/27 (FA 2026 s.3); in 2027/28 the 24/44/49% announced at
+ *     Budget 2026 for Finance Bill 2026-27 (FA 2026 s.5 still reads 22/42/47% until that bill passes).
  *  Scottish taxpayers: savings use the UK bands and the UK test for the allowance (s.11D(6),
  *  s.12B(8)), so the tax on interest is the same; only the knock-on of a tapered allowance on wages is
  *  priced at Scottish rates.
@@ -173,10 +174,9 @@ export function marginalSavingsRate(year: YearKey, nonSavings: number, interest:
 export type Account = 'taxable' | 'cash-isa' | 'investment-isa-cash';
 export const ACCOUNT_LABEL: Record<Account, string> = { taxable: 'Taxable savings account', 'cash-isa': 'Cash ISA', 'investment-isa-cash': 'Cash held in a stocks and shares ISA' };
 
-/** Tax on interest inside the chosen account: nothing in a cash ISA, the flat charge on cash in an investment ISA. */
+/** Tax on interest inside the chosen account: nothing in either ISA (the 22% charge on cash in investment ISAs planned by SI 2026/1018 was revoked). */
 export function accountTax(year: YearKey, account: Account, nonSavings: number, interest: number, opts: { otherInterest?: number; extension?: number; nation?: Nation } = {}): number {
-  if (account === 'cash-isa') return 0;
-  if (account === 'investment-isa-cash') return clamp0(interest) * yr(year).cashInvestmentIsaCharge;
+  if (account !== 'taxable') return 0;
   return interestTax(year, nonSavings, interest, opts).tax;
 }
 

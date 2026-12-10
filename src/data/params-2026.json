@@ -1,10 +1,10 @@
 {
- "_about": "Every statutory figure of the site lives here (RECETTE §4). Each one was read on the official page of `sources` on the date of `retrieved_at`. Figures for 2027/28 are only those already set by law (Finance Act 2026, SI 2026/1018); anything not yet set is null and labelled as such on the pages.",
+ "_about": "Every statutory figure of the site lives here (RECETTE §4). Each one was read on the official page of `sources` on the date of `retrieved_at`. Figures for 2027/28 are those in force or announced by the Government (Budget 2026, HMRC tax-free savings newsletter 24); a figure only announced carries its status, anything not yet set is null and labelled as such on the pages.",
  "year": 2026,
  "taxYear": "2026/27",
  "nextTaxYear": "2027/28",
  "taxYearLong": "6 April 2026 to 5 April 2027",
- "retrieved_at": "2026-10-19",
+ "retrieved_at": "2026-12-10",
  "valid_from": "2026-04-06",
  "valid_to": "2027-04-05",
  "years": {
@@ -67,12 +67,9 @@
    ],
    "isa": {
     "overall": 20000,
-    "cashUnder65": 20000,
-    "cashFrom65": 20000,
     "lisa": 4000,
     "junior": 9000
    },
-   "cashInvestmentIsaCharge": 0,
    "status": "in force"
   },
   "2027/28": {
@@ -90,9 +87,9 @@
    },
    "mainRatesSet": false,
    "savingsRates": {
-    "basic": 0.22,
-    "higher": 0.42,
-    "additional": 0.47
+    "basic": 0.24,
+    "higher": 0.44,
+    "additional": 0.49
    },
    "startingRateLimit": 5000,
    "psa": {
@@ -103,13 +100,16 @@
    "scotland": null,
    "isa": {
     "overall": 20000,
-    "cashUnder65": 12000,
-    "cashFrom65": 20000,
     "lisa": 4000,
     "junior": 9000
    },
-   "cashInvestmentIsaCharge": 0.22,
-   "status": "set by law, in force from 6 April 2027"
+   "status": "ISA limits in force from 6 April 2027; savings rates announced, to be legislated",
+   "savingsRatesInLaw": {
+    "basic": 0.22,
+    "higher": 0.42,
+    "additional": 0.47
+   },
+   "savingsRatesStatus": "announced at Budget 2026 (28 October 2026), to be legislated in Finance Bill 2026-27; Finance Act 2026 s.5 still says 22/42/47%"
   }
  },
  "reform": {
@@ -117,8 +117,12 @@
   "financeActAssent": "2026-03-18",
   "isaRegsMade": "2026-09-10",
   "isaRegsLaid": "2026-09-14",
-  "inForce": "2027-04-06",
-  "cashLimitAgeRule": "64 or under at the end of the tax year",
+  "budget2026": "2026-10-28",
+  "revokingRegsMade": "2026-11-18",
+  "revokingRegsLaid": "2026-11-19",
+  "plannedStart": "2027-04-06",
+  "scrappedCashUnder65": 12000,
+  "scrappedCashCharge": 0.22,
   "limitsFrozenUntil": "April 2031",
   "digitalReportingFrom": "April 2028"
  },
@@ -134,13 +138,20 @@
   "accessAge": 60,
   "monthsBeforePurchase": 12,
   "houseWithdrawals2526": 99750,
-  "avgHouseWithdrawal2526": 15407
+  "avgHouseWithdrawal2526": 15407,
+  "overCapCharge": 0.2,
+  "overCapFrom": "2026-10-29"
  },
  "ftbIsa": {
   "consultationOpened": "2026-06-23",
   "consultationClosed": "2026-08-18",
-  "priceCap": null,
-  "launch": null
+  "announced": "2026-10-28",
+  "launch": "2029-04-06",
+  "annual": 4000,
+  "bonusRate": 0.25,
+  "bonusCap": 20000,
+  "priceCap": 450000,
+  "status": "announced at Budget 2026, legislation to come"
  },
  "junior": {
   "annual": 9000,
@@ -160,7 +171,7 @@
   "min": 25,
   "max": 50000,
   "minAge": 16,
-  "drawMonth": "October 2026",
+  "drawMonth": "December 2026",
   "prizes": [
    {
     "value": 1000000,
@@ -169,57 +180,57 @@
    },
    {
     "value": 100000,
-    "count": 96,
+    "count": 97,
     "band": "higher"
    },
    {
     "value": 50000,
-    "count": 191,
+    "count": 193,
     "band": "higher"
    },
    {
     "value": 25000,
-    "count": 382,
+    "count": 386,
     "band": "higher"
    },
    {
     "value": 10000,
-    "count": 957,
+    "count": 968,
     "band": "higher"
    },
    {
     "value": 5000,
-    "count": 1914,
+    "count": 1933,
     "band": "higher"
    },
    {
     "value": 1000,
-    "count": 19934,
+    "count": 20138,
     "band": "medium"
    },
    {
     "value": 500,
-    "count": 59802,
+    "count": 60414,
     "band": "medium"
    },
    {
     "value": 100,
-    "count": 2371145,
+    "count": 2395289,
     "band": "lower"
    },
    {
     "value": 50,
-    "count": 2371145,
+    "count": 2395289,
     "band": "lower"
    },
    {
     "value": 25,
-    "count": 1721281,
+    "count": 1738800,
     "band": "lower"
    }
   ],
-  "totalPrizes": 6546849,
-  "totalValue": 498378775,
+  "totalPrizes": 6613509,
+  "totalValue": 503453350,
   "bandShares": {
    "higher": 0.1,
    "medium": 0.1,
@@ -383,7 +394,7 @@
   "leg_si_1018": {
    "url": "https://www.legislation.gov.uk/uksi/2026/1018/contents/made",
    "label": {
-    "en": "The Individual Savings Account (Amendment) (No. 2) Regulations 2026, SI 2026/1018"
+    "en": "The Individual Savings Account (Amendment) (No. 2) Regulations 2026, SI 2026/1018 (revoked before taking effect)"
    }
   },
   "leg_isa_regs": {
@@ -461,7 +472,7 @@
   "nsi_alloc": {
    "url": "https://www.nsandi.com/get-to-know-us/monthly-prize-allocation",
    "label": {
-    "en": "NS&I, How we share out Premium Bonds prizes (October 2026 draw)"
+    "en": "NS&I, How we share out Premium Bonds prizes (December 2026 draw)"
    }
   },
   "fscs": {
@@ -522,6 +533,24 @@
    "url": "https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief",
    "label": {
     "en": "GOV.UK, Tax on your private pension: pension tax relief"
+   }
+  },
+  "leg_si_1218": {
+   "url": "https://www.legislation.gov.uk/uksi/2026/1218/made",
+   "label": {
+    "en": "The Individual Savings Account (Amendment and Revocation) Regulations 2026, SI 2026/1218 (revokes SI 2026/1018)"
+   }
+  },
+  "gov_tfs24": {
+   "url": "https://www.gov.uk/government/publications/tax-free-savings-newsletter-24/tax-free-savings-newsletter-24-october-2026",
+   "label": {
+    "en": "HM Revenue and Customs, Tax-free savings newsletter 24 (Budget of 28 October 2026)"
+   }
+  },
+  "gov_budget26": {
+   "url": "https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html",
+   "label": {
+    "en": "HM Treasury, Budget 2026 (28 October 2026)"
    }
   }
  },

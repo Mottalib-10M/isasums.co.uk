@@ -56,10 +56,10 @@ export default function IsaCalc({ income: i0 = 45000, balance: b0 = 30000, rate:
   const [a, b] = res;
   const share = () => { try { navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard refused */ } };
   const id = (x: string) => `${idPrefix}-${x}`;
-  const cap = P.years['2027/28'].isa.cashUnder65;
+  const cap = P.years['2027/28'].isa.overall;
   const notes: string[] = [];
-  if (account === 'cash-isa' && balance > cap) notes.push(`From 6 April 2027 you can pay at most ${m(cap)} a year into cash ISAs if you are 64 or under on 5 April 2028; money already inside stays tax free.`);
-  if (account === 'investment-isa-cash') notes.push(`From 6 April 2027 interest on cash held in a stocks and shares ISA bears a flat ${formatPercent(P.years['2027/28'].cashInvestmentIsaCharge, 0)} charge, paid by the ISA manager.`);
+  if (balance > cap) notes.push(`At most ${m(cap)} a year can be paid into ISAs, cash included, at any age; money already inside stays tax free.`);
+  notes.push(`2027/28 uses the ${[P.years['2027/28'].savingsRates.basic, P.years['2027/28'].savingsRates.higher, P.years['2027/28'].savingsRates.additional].map((x) => formatPercent(x, 0)).join(', ')} savings rates announced at Budget 2026, to be set by the Finance Bill 2026-27.`);
   if (b.taxable.knockOn === null) notes.push('Your interest also reduces your Personal Allowance. The cost of that on your wages depends on the Scottish rates for 2027/28, not yet set: the 2027/28 figure shows the tax on the interest only.');
   else if (b.taxable.ratesAssumed) notes.push('The extra tax on your other income from the tapered allowance uses this year’s 20/40/45% main rates: the 2027/28 main rates are set by the next Finance Act.');
 
@@ -114,7 +114,7 @@ export default function IsaCalc({ income: i0 = 45000, balance: b0 = 30000, rate:
         <button type="button" onClick={share} className="rounded border border-navy-300 px-3 py-1.5 font-medium text-navy-800 hover:bg-navy-50">{copied ? 'Link copied' : 'Copy a link to this result'}</button>
         <button type="button" onClick={() => window.print()} className="rounded border border-navy-300 px-3 py-1.5 font-medium text-navy-800 hover:bg-navy-50">Print</button>
         <a href={methodHref} className="text-accent-700 underline underline-offset-2">How this is calculated</a>
-        <span className="text-xs text-navy-600">Rates from the Finance Act 2026. Dividends and foreign interest are not included.</span>
+        <span className="text-xs text-navy-600">Rates from the Finance Act 2026 and Budget 2026. Dividends and foreign interest are not included.</span>
       </div>
     </div>
   );

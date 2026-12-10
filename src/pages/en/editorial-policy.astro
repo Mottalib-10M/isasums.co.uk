@@ -11,13 +11,13 @@ const lang = 'en';
     <h2>Who is responsible</h2><p>{AUTHOR_NAME}, reachable at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>The sources we use</h2>
     <ul>
-      <li>legislation.gov.uk for the law itself: the Income Tax Act 2007 as amended (sections 7 to 12B, 35), the Finance Act 2026, the Individual Savings Account Regulations 1998 and the amending regulations of 2026, including SI 2026/1018;</li>
+      <li>legislation.gov.uk for the law itself: the Income Tax Act 2007 as amended (sections 7 to 12B, 35), the Finance Act 2026, the Individual Savings Account Regulations 1998 and the amending regulations of 2026, including SI 2026/1218, which revoked SI 2026/1018 before it took effect;</li>
       <li>GOV.UK and HMRC guidance for how the rules are applied, the worked examples we test against, the Scottish rates and HMRC's ISA statistics;</li>
       <li>NS&amp;I for the Premium Bonds prize fund rate, odds and monthly prize allocation;</li>
       <li>the Financial Services Compensation Scheme for the deposit protection limit.</li>
     </ul>
     <h2>Sources we refuse</h2><p>Banks, building societies, platforms, comparison sites and other calculators never provide a figure here, however well they rank. In October 2026 several of them still showed an allowance of an earlier year or ignored the April 2027 changes. When an official page contradicts itself, as NS&amp;I's did on the month a new prize rate started, we say so on the page rather than choose silently.</p>
-    <h2>Rules that are not yet in force</h2><p>A 2027/28 figure is shown only when it is already law, with the date it takes effect. The main income tax rates and the Scottish rates for 2027/28 are not set yet: where they matter, the page says which assumption is used and that it is an assumption. A consultation, such as the one on a First Time Buyer ISA, is described as a consultation, never as a rule.</p>
+    <h2>Rules that are not yet in force</h2><p>A 2027/28 figure is shown with the date it takes effect and its status: in law, or announced by the Government and waiting for its bill, as the 24/44/49% savings rates of Budget 2026 are. The main income tax rates and the Scottish rates for 2027/28 are not set yet: where they matter, the page says which assumption is used and that it is an assumption. An announcement, such as the First Time Buyer ISA planned for April 2029, is described as an announcement, never as a rule in force.</p>
     <h2>Testing</h2><p>Every build runs the engine tests: the worked examples of HMRC's guidance on tax-free interest and on the Personal Savings Allowance, the Lifetime ISA charge examples of GOV.UK, the flexible ISA example and the Premium Bonds prize fund rate recomputed from the published allocation. A failing test stops the build.</p>
     <h2>Review cycle</h2><p>Allowances and rates change at the Budget and take effect on 6 April. We re-read the parameter file after each fiscal event, when a statutory instrument on ISAs is made, and each month for the Premium Bonds prize table. Each page shows the date the rules were last read.</p>
     <h2>Corrections</h2>

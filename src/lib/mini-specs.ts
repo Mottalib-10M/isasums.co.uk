@@ -23,6 +23,7 @@ const income = (def: number, label = 'Other income before tax', help = 'Wages, p
 const money = (id: string, label: string, def: number, help?: string, max = 10_000_000) => ({ id, label, def, unit: '£', max, help });
 const rate = (def: number, label = 'Interest rate (AER)') => ({ id: 'rate', label, def, unit: '%', max: 25, decimals: 2 });
 const bandName = (b: S.TaxResult['band']) => (b === 'basic' ? 'basic rate' : b === 'higher' ? 'higher rate' : 'additional rate');
+const rs = (y: S.YearKey) => { const R = P.years[y].savingsRates; return [R.basic, R.higher, R.additional].map((x) => Math.round(x * 100)).join("/") + "%"; };
 const free = (x: S.InterestTax) => x.interest - x.atBasic - x.atHigher - x.atAdditional;
 
 const SPECS: Record<string, MiniSpec> = {
@@ -51,37 +52,36 @@ const SPECS: Record<string, MiniSpec> = {
     title: 'What the 2027/28 savings rates add to your bill', cta: 'Your balance in a cash ISA instead', ctaPage: 'home',
     inputs: [income(65000), money('interest', 'Taxable interest a year', 2500)],
     run: (v) => { const a = S.interestTax(Y1, v.income, v.interest), b = S.interestTax(Y2, v.income, v.interest);
-      return { head: ['Extra tax from April 2027', m2(b.tax - a.tax)], rows: [[`Tax ${Y1} (20/40/45%)`, m2(a.tax)], [`Tax ${Y2} (22/42/47%)`, m2(b.tax)], ['Interest above your allowances', m(b.atBasic + b.atHigher + b.atAdditional)]] }; },
+      return { head: ['Extra tax from April 2027', m2(b.tax - a.tax)], rows: [[`Tax ${Y1} (${rs(Y1)})`, m2(a.tax)], [`Tax ${Y2} (${rs(Y2)}, announced)`, m2(b.tax)], ['Interest above your allowances', m(b.atBasic + b.atHigher + b.atAdditional)]] }; },
   },
   allowance: {
     title: 'What is left of your ISA allowance', cta: 'How much tax the ISA saves', ctaPage: 'home',
-    inputs: [{ id: 'year', label: 'Tax year', def: 0, options: YEAR_OPTS }, money('cash', 'Paid into cash ISAs', 8000, undefined, 1_000_000), money('shares', 'Paid into stocks and shares ISAs', 5000, undefined, 1_000_000), money('lisa', 'Paid into a Lifetime ISA', 0, 'Counts towards the £20,000', 1_000_000), { id: 'age', label: 'Age on 5 April at the end of that year', def: 45, unit: 'yrs', max: 120, decimals: 0 }],
-    run: (v) => { const r = I.allowance({ year: yk(v.year), cash: v.cash, investments: v.shares, lifetime: v.lisa, ageAtEnd: Math.round(v.age) });
-      const rows: Array<[string, string]> = [['Used so far', m(r.used)], ['Of which you can still put in cash', m(r.cashLeft)], ['Cash limit for you this year', m(r.cashLimit)], ['Lifetime ISA room', m(r.lifetimeLeft)]];
+    inputs: [{ id: 'year', label: 'Tax year', def: 0, options: YEAR_OPTS }, money('cash', 'Paid into cash ISAs', 8000, undefined, 1_000_000), money('shares', 'Paid into stocks and shares ISAs', 5000, undefined, 1_000_000), money('lisa', 'Paid into a Lifetime ISA', 0, 'Counts towards the £20,000', 1_000_000)],
+    run: (v) => { const r = I.allowance({ year: yk(v.year), cash: v.cash, investments: v.shares, lifetime: v.lisa });
+      const rows: Array<[string, string]> = [['Used so far', m(r.used)], ['Of which you can still put in cash', m(r.cashLeft)], ['Cash limit this year, any age', m(r.cashLimit)], ['Lifetime ISA room', m(r.lifetimeLeft)]];
       return { head: [r.overBy > 0 ? 'Over the allowance by' : 'Allowance left', m(r.overBy > 0 ? r.overBy : r.left)], rows,
-        note: r.cashOverBy > 0 ? `Cash is ${m(r.cashOverBy)} over your cash limit: from 2027/28 the provider has to refuse or repair the excess.` : r.lifetimeOverBy > 0 ? 'A Lifetime ISA takes £4,000 a year at most.' : undefined }; },
+        note: r.cashOverBy > 0 ? `Cash is ${m(r.cashOverBy)} over the limit: the provider has to refuse or repair the excess.` : r.lifetimeOverBy > 0 ? 'A Lifetime ISA takes £4,000 a year at most.' : undefined }; },
   },
   'cash-limit': {
-    title: 'Your cash ISA limit before and after April 2027', cta: 'Tax on what will not fit', ctaPage: 'cash-isa-changes',
-    inputs: [{ id: 'by', label: 'Year of birth', def: 1972, max: 2010, decimals: 0, year: true }, { id: 'late', label: 'Birthday between 6 April and 31 December?', def: 1, options: YESNO }, money('save', 'Cash you want to put away each year', 18000, undefined, 1_000_000)],
-    run: (v) => { const bm = v.late === 1 ? 6 : 1; const age2 = I.ageAtEndOfYear(Y2, Math.round(v.by), bm); const l1 = I.cashLimit(Y1, age2 - 1), l2 = I.cashLimit(Y2, age2);
-      const fy = I.firstYearFullCash(Math.round(v.by), bm);
-      return { head: [`Cash ISA limit in ${Y2}`, m(l2)], rows: [[`Limit in ${Y1}`, m(l1)], [`Your age on 5 April 2028`, `${age2}`], ['Cash that will not fit in 2027/28', m(Math.max(0, v.save - l2))], ['First year back at £20,000 in cash', l2 === P.years[Y2].isa.cashFrom65 ? Y2 : fy.label]],
-        note: 'Under SI 2026/1018 the £12,000 limit applies in any tax year in which you are 64 or under on 5 April.' }; },
+    title: 'Your cash ISA limit in 2026/27 and 2027/28', cta: 'Tax an ISA saves on that cash', ctaPage: 'home',
+    inputs: [money('save', 'Cash you want to put away this year', 18000, undefined, 1_000_000), money('other', 'Paid into other ISAs this year', 0, 'Stocks and shares, innovative finance, Lifetime ISA', 1_000_000)],
+    run: (v) => { const r = I.allowance({ year: Y2, cash: v.save, investments: v.other, lifetime: 0 });
+      return { head: [`Cash you can still shelter in ${Y2}`, m(Math.min(v.save, r.cashLimit - Math.min(v.other, r.cashLimit)))], rows: [[`Cash limit in ${Y1}`, m(I.cashLimit(Y1))], [`Cash limit in ${Y2}, any age`, m(I.cashLimit(Y2))], ['Cash that will not fit this year', m(Math.max(0, v.save + v.other - r.cashLimit))], ['Limit planned for under-65s, now scrapped', m(P.reform.scrappedCashUnder65)]],
+        note: 'The £12,000 limit of SI 2026/1018 was revoked by SI 2026/1218 on 18 November 2026: cash and other ISAs share the whole £20,000.' }; },
   },
   'cash-overflow': {
-    title: 'Tax on cash savings that no longer fit in a cash ISA', cta: 'The whole comparison, both years', ctaPage: 'home',
-    inputs: [income(48000), money('extra', 'Cash saved above £12,000 a year', 8000), rate(4)],
-    run: (v) => { const i1 = v.extra * v.rate / 100; const b = S.interestTax(Y2, v.income, i1);
-      return { head: ['Tax on that interest in 2027/28', m2(b.tax)], rows: [['Interest on the overflow', m2(i1)], ['Taxed at 0% (allowances)', m(free(b))], ['If you are 65 or over by 5 April 2028', 'it all fits: £20,000 limit']],
-        note: 'The tax depends on all your taxable interest: add your other accounts to the full calculator.' }; },
+    title: 'What the scrapped cash ISA cut would have cost you', cta: 'The whole comparison, both years', ctaPage: 'home',
+    inputs: [income(48000), money('save', 'Cash you put in a cash ISA each year', 20000, undefined, 1_000_000), rate(4)],
+    run: (v) => { const kept = Math.max(0, Math.min(v.save, I.cashLimit(Y2)) - P.reform.scrappedCashUnder65); const i1 = kept * v.rate / 100; const b = S.interestTax(Y2, v.income, i1);
+      return { head: ['Tax avoided in 2027/28 by the U-turn', m2(b.tax)], rows: [['Cash that can stay in a cash ISA above £12,000', m(kept)], ['Interest on that cash', m2(i1)], ['Of which inside your allowances anyway', m(free(b))]],
+        note: 'Counts only this cash; any other taxable interest uses your allowances first and raises the figure.' }; },
   },
   over65: {
-    title: 'Do you keep the £20,000 cash limit in 2027/28?', cta: 'Your cash ISA limit year by year', ctaPage: 'cash-isa-limit',
-    inputs: [{ id: 'by', label: 'Year of birth', def: 1963, max: 2010, decimals: 0, year: true }, { id: 'bm', label: 'Month of birth', def: 4, max: 12, decimals: 0, help: '1 = January, 12 = December' }, { id: 'bd', label: 'Day of birth', def: 6, max: 31, decimals: 0 }],
-    run: (v) => { const age2 = I.ageAtEndOfYear(Y2, Math.round(v.by), Math.round(v.bm), Math.round(v.bd)); const l2 = I.cashLimit(Y2, age2); const fy = I.firstYearFullCash(Math.round(v.by), Math.round(v.bm), Math.round(v.bd));
-      return { head: [`Cash limit in ${Y2}`, m(l2)], rows: [['Age on 5 April 2028', `${age2}`], ['First tax year at £20,000 in cash', fy.label], ['Transfers from investment ISAs into cash', l2 === P.years[Y2].isa.cashFrom65 ? 'allowed' : 'not allowed']],
-        note: 'The test is your age on the last day of the tax year, 5 April, not on the day you pay in.' }; },
+    title: 'Interest a cash ISA shelters in retirement, 2027/28', cta: 'Tax on savings for pensioners', ctaPage: 'savings-tax-pensioners',
+    inputs: [income(24000, 'Pension income before tax', 'State Pension and private pensions'), money('save', 'Savings you could hold in a cash ISA', 40000), rate(4)],
+    run: (v) => { const i = v.save * v.rate / 100; const t = S.interestTax(Y2, v.income, i);
+      return { head: ['Tax a cash ISA avoids in 2027/28', m2(t.tax)], rows: [['Interest a year', m2(i)], ['Tax-free interest outside an ISA', m(S.taxFreeInterest(Y2, v.income))], ['Cash ISA limit in 2027/28, any age', m(I.cashLimit(Y2))]],
+        note: 'Same £20,000 cash limit at every age: the 65 age test planned by SI 2026/1018 was scrapped.' }; },
   },
   flexible: {
     title: 'Room left after taking money out', cta: 'What is left of the whole allowance', ctaPage: 'isa-allowance',
@@ -97,11 +97,11 @@ const SPECS: Record<string, MiniSpec> = {
         note: 'A transfer does not use this year’s allowance. Withdrawing and paying in again does, unless the ISA is flexible.' }; },
   },
   'investment-cash': {
-    title: 'The 22% charge on cash inside a stocks and shares ISA', cta: 'Cash ISA or taxable account', ctaPage: 'home',
-    inputs: [money('cash', 'Cash waiting in the investment ISA', 6000), rate(3.5, 'Interest paid on that cash')],
-    run: (v) => { const i = v.cash * v.rate / 100; const c1 = S.accountTax(Y1, 'investment-isa-cash', 0, i), c2 = S.accountTax(Y2, 'investment-isa-cash', 0, i);
-      return { head: [`Charge in ${Y2}`, m2(c2)], rows: [['Interest on the cash', m2(i)], [`Charge in ${Y1}`, m2(c1)], ['Interest kept from April 2027', m2(i - c2)]],
-        note: 'The ISA manager pays the charge out of the account; it is not reclaimable and the Personal Savings Allowance does not apply.' }; },
+    title: 'Interest on cash inside a stocks and shares ISA', cta: 'Cash ISA or taxable account', ctaPage: 'home',
+    inputs: [money('cash', 'Cash waiting in the investment ISA', 6000), rate(3.5, 'Interest paid on that cash'), income(55000)],
+    run: (v) => { const i = v.cash * v.rate / 100; const c2 = S.accountTax(Y2, 'investment-isa-cash', v.income, i); const t = S.interestTax(Y2, v.income, i);
+      return { head: [`Tax on it in ${Y2}`, m2(c2)], rows: [['Interest on the cash', m2(i)], ['Charge planned by SI 2026/1018, scrapped', m2(i * P.reform.scrappedCashCharge)], ['Tax if the same cash sat in a taxable account', m2(t.tax)]],
+        note: 'Interest on cash inside any ISA stays free of income tax; the 22% charge was revoked before it started.' }; },
   },
   aps: {
     title: 'How much you can add after a spouse dies', cta: 'Your own ISA allowance this year', ctaPage: 'isa-allowance',
@@ -127,9 +127,9 @@ const SPECS: Record<string, MiniSpec> = {
   'lisa-cap': {
     title: 'Does the home fit under the Lifetime ISA price cap?', cta: 'Grow the pot to your deposit', ctaPage: 'lifetime-isa',
     inputs: [money('price', 'Purchase price', 425000, undefined, 20_000_000), money('pot', 'Lifetime ISA pot', 20000)],
-    run: (v) => { const ok = I.lisaPriceOk(v.price); const c = I.lisaCharge(v.pot);
-      return { head: [ok ? 'Within the cap: no charge' : 'Over the cap: 25% charge', ok ? m(v.pot) : m(c.received)], rows: [['Price cap', m(P.lisa.priceCap)], ['Margin', ok ? m(P.lisa.priceCap - v.price) : `${m(v.price - P.lisa.priceCap)} over`], ['Charge if you still withdraw', ok ? m(0) : m(c.charge)]],
-        note: 'The cap is the same everywhere in the UK and has not moved since 2017. The First Time Buyer ISA consultation leaves its own cap to a future fiscal event.' }; },
+    run: (v) => { const ok = I.lisaPriceOk(v.price); const c = I.lisaOverCapCharge(v.pot);
+      return { head: [ok ? 'Within the cap: no charge' : `Over the cap: ${pc(P.lisa.overCapCharge, 0)} charge`, ok ? m(v.pot) : m(c.received)], rows: [['Price cap', m(P.lisa.priceCap)], ['Margin', ok ? m(P.lisa.priceCap - v.price) : `${m(v.price - P.lisa.priceCap)} over`], ['Charge if you still withdraw', ok ? m(0) : m(c.charge)]],
+        note: 'Since 29 October 2026 a first home above the cap bears 20%, not 25%. The cap is the same everywhere in the UK; the First Time Buyer ISA planned for April 2029 keeps it.' }; },
   },
   'lisa-60': {
     title: 'A Lifetime ISA kept for retirement', cta: 'Pot for a first home instead', ctaPage: 'lifetime-isa',
@@ -156,7 +156,7 @@ const SPECS: Record<string, MiniSpec> = {
     title: 'What a Junior ISA or Child Trust Fund becomes at 18', cta: 'Tax on that money in a taxable account', ctaPage: 'home',
     inputs: [money('value', 'Value at 18', 12000), rate(4, 'Rate in an adult cash ISA'), income(14000, 'The young adult’s income', 'Part-time job, apprenticeship')],
     run: (v) => { const i = v.value * v.rate / 100; const t = S.interestTax(Y2, v.income, i);
-      return { head: ['Interest a year in an adult ISA', m(i)], rows: [['Tax if moved to a taxable account (2027/28)', m2(t.tax)], ['Tax-free interest available to them', m(S.taxFreeInterest(Y2, v.income))], ['Room in a cash ISA from 2027/28', m(P.years[Y2].isa.cashUnder65)]],
+      return { head: ['Interest a year in an adult ISA', m(i)], rows: [['Tax if moved to a taxable account (2027/28)', m2(t.tax)], ['Tax-free interest available to them', m(S.taxFreeInterest(Y2, v.income))], ['Room in a cash ISA in 2027/28', m(I.cashLimit(Y2))]],
         note: 'GOV.UK: Junior ISAs automatically turn into an adult ISA when the child turns 18, and the money can then be taken out.' }; },
   },
   'tax-code': {

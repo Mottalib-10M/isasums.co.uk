@@ -6,7 +6,7 @@ export default definePage({
   order: 62,
   tool: { kind: 'mini:pb-rate', props: { holding: 30000, income: 60000 } },
   related: ['premium-bonds-calculator', 'premium-bonds-odds', 'savings-tax-rates-2027', 'savings-income-over-100k'],
-  sources: ['nsi_pb', 'nsi_alloc', 'leg_fa26_s5', 'leg_ita_12b'],
+  sources: ['nsi_pb', 'nsi_alloc', 'gov_tfs24', 'leg_ita_12b'],
   slug: 'premium-bonds-prize-rate',
   nav: 'Premium Bonds prize rate',
   card: 'What the 4.35% prize fund rate means, and the taxable interest rate that would match it in your band.',
@@ -37,7 +37,7 @@ export default definePage({
 <p>The rise from ${h.pc(PBp.previousRate)} to ${h.pc(PBp.rate)} adds about ${h.m(1000 * (PBp.rate - PBp.previousRate))} a year to the average for each ${h.m(1000)} held. NS&I's own pages are not consistent about the first draw at the new rate, so this site does not state a start month.</p>
 ${h.table(['Holding', `Average at ${h.pc(PBp.previousRate)}`, `Average at ${h.pc(PBp.rate)}`, 'Difference a year'], hist, 'Average prizes a year at each prize fund rate. The average is not what a typical holder receives.', ['l', 'r', 'r', 'r'])}
 <h2>The taxable rate that matches it, band by band</h2>
-<p>To compare like with like, the tool asks what rate a taxable account would need so that the interest left after income tax equals the prizes. The answer depends on income, because the Personal Allowance, the ${h.m(h.y(h.Y1).startingRateLimit)} starting rate and the Personal Savings Allowance shelter different amounts of interest at different incomes, and the rate on the rest rises in ${h.Y2} under section 5 of the ${h.src('leg_fa26_s5', 'Finance Act 2026')}. The table works it out for ${h.m(30000)} of Bonds.</p>
+<p>To compare like with like, the tool asks what rate a taxable account would need so that the interest left after income tax equals the prizes. The answer depends on income, because the Personal Allowance, the ${h.m(h.y(h.Y1).startingRateLimit)} starting rate and the Personal Savings Allowance shelter different amounts of interest at different incomes, and the rate on the rest rises in ${h.Y2} as announced at Budget 2026 (${h.src('gov_tfs24', 'HMRC newsletter 24')}). The table works it out for ${h.m(30000)} of Bonds.</p>
 ${h.table(['Other income', `Matches average, ${h.Y1}`, `Matches average, ${h.Y2}`, `Matches median year, ${h.Y2}`], rows, `${h.m(30000)} of Bonds. Average from the prize fund rate; median from 4,000 simulated years of the ${PBp.drawMonth} table. Engine of this site.`, ['l', 'r', 'r', 'r'])}
 <p>Three groups appear. At ${h.m(15000)} the interest on ${h.m(30000)} is largely covered by the starting rate and the allowance, so the matching rate stays close to the prize figure. Basic rate taxpayers need a little more, because ${h.m(30000)} at that rate earns more than the ${h.m(h.y(h.Y1).psa.basic)} allowance (${h.src('leg_ita_12b', 'Income Tax Act 2007, section 12B')}). Higher rate taxpayers need much more. At ${h.m(110000)}, interest also eats into the Personal Allowance, and the ${h.a('savings-income-over-100k', 'page on income between £100,000 and £125,140')} explains why the matching rate there is the highest in the table.</p>
 <h2>Reading the result with care</h2>

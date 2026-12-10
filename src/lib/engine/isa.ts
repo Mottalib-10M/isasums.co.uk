@@ -1,7 +1,6 @@
 /**
- * ISA rules: the yearly allowance and its split, the cash ISA limit from 6 April 2027 (SI 2026/1018,
- * "64 or under at the end of that year"), flexible withdrawals, the Lifetime ISA bonus and withdrawal
- * charge, Junior ISA growth and the £100 rule on money a parent gives a child. Pure functions fed by
+ * ISA rules: the yearly allowance and its split, flexible withdrawals, the Lifetime ISA bonus and
+ * withdrawal charges (25%, or 20% on a first-home purchase above the price cap since 29 October 2026), Junior ISA growth and the £100 rule on money a parent gives a child. Pure functions fed by
  * params-2026.json.
  */
 import { P } from './params';
@@ -10,29 +9,11 @@ import { yr } from './savings';
 
 const clamp0 = (x: number) => (x > 0 ? x : 0);
 
-/** Age at the end of a tax year (5 April), from a date of birth given as year, month (1-12) and day. */
-export function ageAtEndOfYear(year: YearKey, birthYear: number, birthMonth: number, birthDay = 1): number {
-  const endY = Number(yr(year).end.slice(0, 4)); // 5 April of that year
-  let age = endY - birthYear;
-  if (birthMonth > 4 || (birthMonth === 4 && birthDay > 5)) age -= 1;
-  return age;
-}
-/** Cash ISA limit for a person who is `ageAtEnd` at the end of the tax year. */
-export function cashLimit(year: YearKey, ageAtEnd: number): number {
-  const I = yr(year).isa;
-  return ageAtEnd <= 64 ? I.cashUnder65 : I.cashFrom65;
-}
-/** First tax year from 2027/28 in which someone born on that date keeps the £20,000 cash limit. */
-export function firstYearFullCash(birthYear: number, birthMonth: number, birthDay = 1): { label: string; age: number } {
-  for (let start = 2027; start < 2100; start++) {
-    const endY = start + 1;
-    let age = endY - birthYear; if (birthMonth > 4 || (birthMonth === 4 && birthDay > 5)) age -= 1;
-    if (age >= 65) return { label: `${start}/${String(endY).slice(2)}`, age };
-  }
-  return { label: 'n/a', age: 0 };
-}
+/** Cash ISA limit: the whole allowance can go into cash at any age in both years. A £12,000 limit for
+ *  under-65s from April 2027 (SI 2026/1018) was revoked by SI 2026/1218 before taking effect. */
+export const cashLimit = (year: YearKey): number => yr(year).isa.overall;
 
-export interface AllowanceInput { year: YearKey; cash: number; investments: number; innovative?: number; lifetime: number; ageAtEnd: number; flexibleWithdrawn?: number }
+export interface AllowanceInput { year: YearKey; cash: number; investments: number; innovative?: number; lifetime: number; flexibleWithdrawn?: number }
 export interface AllowanceResult { used: number; left: number; cashLimit: number; cashLeft: number; lifetimeLeft: number; overBy: number; cashOverBy: number; lifetimeOverBy: number; flexibleBack: number }
 /** What is left of the year's ISA allowance after what has been paid in. */
 export function allowance(i: AllowanceInput): AllowanceResult {
@@ -40,7 +21,7 @@ export function allowance(i: AllowanceInput): AllowanceResult {
   const back = clamp0(i.flexibleWithdrawn ?? 0);
   const lifetime = clamp0(i.lifetime), cash = clamp0(i.cash);
   const used = cash + clamp0(i.investments) + clamp0(i.innovative ?? 0) + lifetime - back;
-  const cl = cashLimit(i.year, i.ageAtEnd);
+  const cl = cashLimit(i.year);
   const left = clamp0(I.overall - used);
   return {
     used, left, cashLimit: cl,
@@ -88,6 +69,11 @@ export function lisaCharge(withdrawal: number) {
 /** Gross amount to take out so that `needed` is left after the charge. */
 export const lisaGrossFor = (needed: number) => clamp0(needed) / (1 - L.withdrawalCharge);
 export const lisaPriceOk = (price: number) => price <= L.priceCap;
+/** First home above the price cap, withdrawal on or after 29 October 2026: a 20% charge, which takes back the bonus only. */
+export function lisaOverCapCharge(withdrawal: number) {
+  const w = clamp0(withdrawal), charge = w * L.overCapCharge;
+  return { withdrawal: w, charge, received: w - charge };
+}
 
 /** Value of regular monthly payments with yearly growth, contributions capped by an annual limit. */
 export function project(startValue: number, monthly: number, years: number, growth: number, annualCap = Infinity) {

@@ -6,7 +6,7 @@ export default definePage({
   order: 18,
   tool: { kind: 'mini:trap100' },
   related: ['personal-savings-allowance', 'savings-tax-rates-2027', 'tax-on-savings-interest', 'savings-tax-scotland'],
-  sources: ['leg_ita_35', 'gov_rates', 'leg_ita_12b', 'leg_fa26_s5'],
+  sources: ['leg_ita_35', 'gov_rates', 'leg_ita_12b', 'gov_budget26'],
   slug: 'savings-income-over-100k',
   nav: 'Savings income over £100,000',
   card: 'How interest above £100,000 of income shrinks the Personal Allowance and raises the tax on your pay.',
@@ -38,7 +38,7 @@ ${h.table(['Salary', 'Allowance lost', 'Tax on the interest itself', 'Extra tax 
 <h2>Adjusted net income, not salary</h2>
 <p>Adjusted net income starts from taxable income and subtracts certain reliefs. GOV.UK lists Gift Aid donations and pension contributions that receive basic rate relief at source: both are deducted at their grossed-up value, £1.25 for every £1 paid. Pension payments made gross, without relief at source, are taken off at the first step of the same calculation. So two savers with the same salary and the same interest can face different bills. With ${h.m(100000)} of salary, ${h.m(5000)} of interest and ${h.m(5000)} of gross relief-at-source contributions, the tool finds an allowance loss of ${h.m(ext.allowanceLost)} and a total cost of ${h.m2(ext.tax)}, against ${h.m2(h.tax(h.Y1, 100000, 5000).tax)} without them.</p>
 <h2>From 6 April 2027</h2>
-<p>Section 5 of the ${h.src('leg_fa26_s5', 'Finance Act 2026')} raises the higher and additional savings rates to ${h.pc(h.y(h.Y2).savingsRates.higher)} and ${h.pc(h.y(h.Y2).savingsRates.additional)}. The taper and its thresholds stay as they are. The extra tax on salary depends on the main rates for ${h.Y2}, not yet set by Parliament: the tool prices that part at the ${h.Y1} rates and says so in a note. On the same assumption interest inside the zone would cost ${h.pc(h.y(h.Y2).savingsRates.higher + Y1.mainRates.higher / 2)}.</p>
+<p>The ${h.src('gov_budget26', 'Budget of 28 October 2026')} raises the higher and additional savings rates, still to be legislated, to ${h.pc(h.y(h.Y2).savingsRates.higher)} and ${h.pc(h.y(h.Y2).savingsRates.additional)}. The taper and its thresholds stay as they are. The extra tax on salary depends on the main rates for ${h.Y2}, not yet set by Parliament: the tool prices that part at the ${h.Y1} rates and says so in a note. On the same assumption interest inside the zone would cost ${h.pc(h.y(h.Y2).savingsRates.higher + Y1.mainRates.higher / 2)}.</p>
 <p>Scottish taxpayers face the same taper. Their interest follows UK rates, but the salary exposed by the lost allowance is taxed at Scottish rates, so the second part of the cost differs; the ${h.a('savings-tax-scotland', 'Scotland page')} explains the split. For the allowance cliff lower down, at ${h.m(Y1.personalAllowance + Y1.basicRateLimit)}, see the ${h.a('personal-savings-allowance', 'Personal Savings Allowance page')}.</p>`;
   },
 });

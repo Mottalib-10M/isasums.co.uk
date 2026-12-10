@@ -11,7 +11,7 @@ export default definePage({
   nav: 'Premium Bonds odds',
   card: 'Your chance of at least one prize this month and this year, and the odds behind each prize value.',
   title: 'Premium Bonds Odds: 21,000 to 1 and Your Chance a Month',
-  description: 'Premium Bonds odds of 21,000 to 1 per £1 Bond turned into your chance of a prize each month and each year, with the full October 2026 prize table and its odds.',
+  description: 'Premium Bonds odds of 21,000 to 1 per £1 Bond turned into your chance of a prize each month and each year, with the full December 2026 prize table and its odds.',
   h1: 'Premium Bonds odds: your chance of a prize, from one draw to a year',
   intro: 'Type the value of your Bonds. The tool turns the published odds into the chance of at least one prize in a month, in three months and in a year, and the number of prizes to expect.',
   resume: (h) => {
