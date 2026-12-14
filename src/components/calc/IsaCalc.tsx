@@ -10,7 +10,7 @@ import SelectField from '../ui/SelectField';
 import { compare, ACCOUNT_LABEL, type Account, type Nation, type CompareYear } from '../../lib/engine/savings';
 import { P } from '../../lib/engine/params';
 import { formatMoney, formatPercent } from '../../lib/format';
-import { readParams, num, str, updateURL } from '../../lib/url-state';
+import { readParams, num, str, updateURL, lienPartage } from '../../lib/url-state';
 
 interface Props { income?: number; balance?: number; rate?: number; account?: Account; otherInterest?: number; nation?: Nation; methodHref: string; idPrefix?: string }
 const m = (n: number) => formatMoney(Math.round(n), 0);
@@ -54,7 +54,7 @@ export default function IsaCalc({ income: i0 = 45000, balance: b0 = 30000, rate:
 
   const res = useMemo(() => compare({ nonSavings: income, balance, rate: rate / 100, otherInterest: other, extension: ext, nation, account }), [income, balance, rate, other, ext, nation, account]);
   const [a, b] = res;
-  const share = () => { try { navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard refused */ } };
+  const share = () => { try { navigator.clipboard.writeText(lienPartage()); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard refused */ } };
   const id = (x: string) => `${idPrefix}-${x}`;
   const cap = P.years['2027/28'].isa.overall;
   const notes: string[] = [];
