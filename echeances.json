@@ -1,6 +1,6 @@
 [
   {"page": "/en/savings-tax-rates-2027/", "chiffre": "Taux d'épargne 2027/28 24/44/49 % (Finance Bill 2026-27)", "source": "legislation.gov.uk, Finance Act 2027", "relireLe": "2027-03-31"},
-  {"page": "/en/savings-tax-scotland/", "chiffre": "Tranches écossaises 2027/28", "source": "Scottish Budget 2027-28, gov.scot / gov.uk/scottish-income-tax", "relireLe": "2027-01-31"},
+  {"page": "/en/savings-tax-scotland/", "chiffre": "Tranches écossaises 2027/28 : proposées le 3-12-2026 (lues le 2026-12-24, citées dans la page) ; à poser dans params (years 2027/28, scotland) quand la Scottish Rate Resolution est votée", "source": "https://www.gov.scot/publications/scottish-income-tax-rates-and-bands/pages/2027-to-2028/", "relireLe": "2027-02-28"},
   {"page": "/en/premium-bonds-calculator/", "chiffre": "Table mensuelle des lots NS&I", "source": "https://www.nsandi.com/get-to-know-us/monthly-prize-allocation", "relireLe": "2027-01-05"},
   {"page": "/en/lifetime-isa/", "chiffre": "First Time Buyer ISA : règlement d'application", "source": "legislation.gov.uk (ISA Regulations) / HMRC tax-free savings newsletter", "relireLe": "2027-04-06"}
 ]

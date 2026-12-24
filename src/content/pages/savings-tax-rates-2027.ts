@@ -10,7 +10,7 @@ export default definePage({
   slug: 'savings-tax-rates-2027',
   nav: 'Savings tax rates 2027/28',
   card: 'The 24%, 44% and 49% savings rates announced for 6 April 2027, and the extra tax they mean at your income.',
-  title: 'Savings Tax Rates 2027/28: 22%, 42% and 47% From April',
+  title: 'Savings Tax Rates 2027/28: 24%, 44% and 49% From April',
   description: 'Savings tax rates rise to 24%, 44% and 49% on 6 April 2027 as announced at Budget 2026, above the 22/42/47% of the Finance Act 2026. Who pays more and how much.',
   h1: 'Savings tax rates for 2027/28: higher in every band',
   intro: 'Enter your other income and the taxable interest you expect in a year. The tool runs the same figures through the 2026/27 and 2027/28 savings tax rates and shows the difference.',

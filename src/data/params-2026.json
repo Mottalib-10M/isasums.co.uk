@@ -355,6 +355,12 @@
     "en": "GOV.UK, Income Tax in Scotland (2026 to 2027 rates)"
    }
   },
+  "gov_scot_2027": {
+   "url": "https://www.gov.scot/publications/scottish-income-tax-rates-and-bands/pages/2027-to-2028/",
+   "label": {
+    "en": "Scottish Government, Scottish Income Tax rates and bands for 2027 to 2028 (proposed, 3 December 2026)"
+   }
+  },
   "gov_check_tool": {
    "url": "https://www.gov.uk/guidance/check-how-much-tax-you-pay-on-dividends-and-interest-from-savings",
    "label": {

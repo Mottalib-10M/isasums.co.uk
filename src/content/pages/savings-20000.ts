@@ -10,7 +10,7 @@ export default definePage({
   slug: 'savings-20000',
   nav: '£20,000 of savings',
   card: 'One full ISA allowance in cash: it fits in 2026/27 and again from 2027/28, and what the interest costs if it stays outside.',
-  title: '£20,000 Savings: One ISA Allowance, Only £12,000 in Cash',
+  title: '£20,000 Savings: One ISA Allowance, All £20,000 in Cash',
   description: '£20,000 savings fill one ISA allowance in cash in 2026/27 and still from 6 April 2027: the £12,000 cash limit for under-65s was revoked. Tax if kept outside.',
   h1: '£20,000 in savings: one year of ISA allowance, and what changes in 2027',
   intro: 'The calculator is set to £20,000 at 4% with £45,000 of other income. It compares a taxable account with a cash ISA in both tax years; change any figure to match your case.',

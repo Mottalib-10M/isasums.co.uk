@@ -6,7 +6,7 @@ export default definePage({
   order: 17,
   tool: { kind: 'mini:scotland' },
   related: ['personal-savings-allowance', 'savings-tax-rates-2027', 'savings-income-over-100k', 'tax-on-savings-interest'],
-  sources: ['gov_scotland', 'leg_ita_11d', 'leg_ita_12b'],
+  sources: ['gov_scotland', 'gov_scot_2027', 'leg_ita_11d', 'leg_ita_12b'],
   slug: 'savings-tax-scotland',
   nav: 'Savings tax in Scotland',
   card: 'Why a Scottish taxpayer’s interest is taxed at UK rates and bands, even when their pay is not.',
@@ -43,6 +43,6 @@ ${h.table(['Scottish income', 'Scottish band of the last £ of pay', 'Savings al
 <h2>The allowance test is British, too</h2>
 <p>Section 12B, which fixes the Personal Savings Allowance at ${h.m(Y1.psa.basic)}, ${h.m(Y1.psa.higher)} or nil, uses the UK bands for Scottish taxpayers as well (${h.src('leg_ita_12b', 'Income Tax Act 2007, section 12B')}). A Scot is a higher rate taxpayer for this purpose only when income goes past the UK higher rate threshold, and an additional rate taxpayer only above ${h.m(Y1.higherRateLimit)} of taxable income. The ${h.a('personal-savings-allowance', 'Personal Savings Allowance page')} shows how interest can tip someone over the line.</p>
 <h2>Savings tax in Scotland in 2027/28</h2>
-<p>The UK savings rates for ${h.Y2} were announced at Budget 2026, so the tax on interest for that year can be worked out now for a Scottish saver in exactly the same way as for anyone else; the ${h.a('savings-tax-rates-2027', 'page on the 2027/28 rates')} sets out the increase. The Scottish rates on pay for ${h.Y2} will be set by the Scottish Parliament later and are not known. They only enter the tax caused by interest when income is above ${h.m(Y1.taperThreshold)}, where interest shrinks the Personal Allowance and the extra tax on pay is priced at Scottish rates; the ${h.a('savings-income-over-100k', 'page on income over £100,000')} covers that zone. For that case the tool shows the savings part and marks the rest as not yet known.</p>`;
+<p>The UK savings rates for ${h.Y2} were announced at Budget 2026, so the tax on interest for that year can be worked out now for a Scottish saver in exactly the same way as for anyone else; the ${h.a('savings-tax-rates-2027', 'page on the 2027/28 rates')} sets out the increase. The Scottish rates on pay for ${h.Y2} were proposed at the Scottish Budget of 3 December 2026 (${h.src('gov_scot_2027', 'Scottish Government, rates and bands for 2027 to 2028')}): starter 19% up to £16,676 of income, basic 20% to £30,117, intermediate 21% to £43,662, higher 42% to £75,000, advanced 45% to £125,140 and top 48% above. They are proposals until the Scottish Parliament passes the Scottish Rate Resolution, so they are not used in the tool yet. They only enter the tax caused by interest when income is above ${h.m(Y1.taperThreshold)}, where interest shrinks the Personal Allowance and the extra tax on pay is priced at Scottish rates; the ${h.a('savings-income-over-100k', 'page on income over £100,000')} covers that zone. For that case the tool shows the savings part and marks the rest as not yet known.</p>`;
   },
 });

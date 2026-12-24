@@ -10,7 +10,7 @@ export default definePage({
   slug: 'stocks-and-shares-isa-cash',
   nav: 'Cash in a stocks and shares ISA',
   card: 'Interest on cash inside an investment ISA, and the 22% charge planned for April 2027 that was revoked.',
-  title: 'Stocks and Shares ISA Cash: the 22% Charge From April 2027',
+  title: 'Stocks and Shares ISA Cash: No 22% Charge From April 2027',
   description: 'Stocks and shares ISA cash keeps tax-free interest after 6 April 2027: the flat 22% charge of SI 2026/1018 was revoked in November 2026. The sums it meant.',
   h1: 'Cash inside a stocks and shares ISA: no 22% charge from 2027 after all',
   intro: 'Enter the cash waiting in your stocks and shares ISA, the interest rate paid on it and your other income. The tool shows the tax on that interest in 2027/28, what the scrapped charge would have taken and what the same cash would cost in a taxable account.',

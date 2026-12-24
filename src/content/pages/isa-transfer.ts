@@ -10,7 +10,7 @@ export default definePage({
   slug: 'isa-transfer',
   nav: 'ISA transfer',
   card: 'What moving an ISA to a better rate is worth, how long it should take, and the 2027 ban that was scrapped.',
-  title: 'ISA Transfer Rules: 15 Working Days and the 2027 Ban',
+  title: 'ISA Transfer Rules: 15 Working Days, 2027 Ban Revoked',
   description: 'ISA transfers move savings without using allowance: 15 working days between cash ISAs, 30 days for others. The 2027 ban on moves into cash was revoked.',
   h1: 'ISA transfers: moving your savings without losing the tax shelter',
   intro: 'Enter the ISA balance you want to transfer, the rate it earns now and the rate on offer elsewhere. The tool shows the extra tax-free interest a year and the time limit for the move.',

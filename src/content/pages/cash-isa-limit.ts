@@ -10,7 +10,7 @@ export default definePage({
   slug: 'cash-isa-limit',
   nav: 'Cash ISA limit',
   card: 'Your cash ISA ceiling in 2026/27 and 2027/28, what happened to the £12,000 plan, and the cash that will not fit.',
-  title: 'Cash ISA Limit 2027/28: £12,000 Under 65, £20,000 After',
+  title: 'Cash ISA Limit 2027/28: Still £20,000, £12,000 Cut Scrapped',
   description: 'The cash ISA limit stays £20,000 in 2026/27 and from 6 April 2027 at any age: the £12,000 cut for under-65s was revoked in November 2026. Check what fits.',
   h1: 'Cash ISA limit: £20,000 this year and from April 2027, the £12,000 cut scrapped',
   intro: 'Enter the cash you would like to put away this year and what you have paid into other ISAs. The tool returns your cash ISA limit for both tax years and the part that would not fit.',
